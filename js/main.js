@@ -6,6 +6,9 @@
   var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var page = document.body.getAttribute("data-page") || "home";
+  // data-root is "" on the home page and "../" on /about/, /work/ ... so links work on any host or sub-path
+  var ROOT = document.body.getAttribute("data-root") || "";
+  function U(p){ return (ROOT + (p || "")) || "./"; }
   var ss = {get:function(k){try{return sessionStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}};
 
   /* ---------- svg helpers ---------- */
@@ -74,12 +77,12 @@
   BF.vis = vis;
 
   /* ---------- header / footer ---------- */
-  var NAV = [["index.html","Home","home"],["about.html","About","about"],["services.html","Services","services"],["work.html","Work","work"],["industries.html","Industries","industries"],["insights.html","Insights","insights"],["contact.html","Contact","contact"]];
+  var NAV = [["","Home","home"],["about/","About","about"],["services/","Services","services"],["work/","Work","work"],["industries/","Industries","industries"],["insights/","Insights","insights"],["contact/","Contact","contact"]];
   function header(){
-    var links = NAV.map(function(n){return '<a href="'+n[0]+'"'+(n[2]===page?' class="active" aria-current="page"':'')+'>'+n[1]+'</a>'}).join("");
-    var mlinks = NAV.map(function(n,i){return '<li><a href="'+n[0]+'"><small>0'+(i+1)+'</small>'+n[1]+'</a></li>'}).join("");
+    var links = NAV.map(function(n){return '<a href="'+U(n[0])+'"'+(n[2]===page?' class="active" aria-current="page"':'')+'>'+n[1]+'</a>'}).join("");
+    var mlinks = NAV.map(function(n,i){return '<li><a href="'+U(n[0])+'"><small>0'+(i+1)+'</small>'+n[1]+'</a></li>'}).join("");
     var h = document.createElement("header"); h.className="hdr";
-    h.innerHTML = '<div class="wrap hdr-in"><a href="index.html" class="brand" aria-label="bfoundr home"><img src="assets/logo.webp" alt="bfoundr" width="2000" height="667"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="contact.html" class="btn cta" data-magnetic>Start a project</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
+    h.innerHTML = '<div class="wrap hdr-in"><a href="'+U("")+'" class="brand" aria-label="bfoundr home"><img src="'+U("assets/logo.webp")+'" alt="bfoundr" width="2000" height="667"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="'+U("contact/")+'" class="btn cta" data-magnetic>Start a project</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
     document.body.prepend(h);
     var m = document.createElement("div"); m.className="menu"; m.setAttribute("aria-hidden","true");
     m.innerHTML = '<ul>'+mlinks+'</ul><div class="menu-foot"><div class="mf-row"><a href="tel:+94704551111">+94 70 455 1111</a><span>'+LOCATION+'</span><a href="https://bfoundr.com">bfoundr.com</a></div>'+socials()+'</div>';
@@ -93,19 +96,19 @@
   }
   function footer(){
     var f = document.createElement("footer"); f.className="ftr";
-    f.innerHTML = '<div class="wrap"><div class="ftr-top"><div><img class="logo" src="assets/logo.webp" alt="bfoundr" width="2000" height="667"><div class="tagl">Be a Founder.<br>Build Beyond Borders.</div><p class="sm">A creative and digital technology company turning ideas into impact — from Welivitta, Colombo to the world.</p>'+socials()+'<form class="ftr-news" data-news><input type="email" required placeholder="Your email for insights" aria-label="Email address"><button type="submit">Join</button></form></div>'+
-      '<div><h5>Explore</h5><ul>'+NAV.map(function(n){return '<li><a href="'+n[0]+'">'+n[1]+'</a></li>'}).join("")+'</ul></div>'+
-      '<div><h5>Services</h5><ul>'+(BF.services||[]).map(function(s){return '<li><a href="services.html#'+s.id+'">'+s.title.split(" & ")[0].replace(" Development","").replace(" Solutions","")+'</a></li>'}).join("")+'</ul></div>'+
+    f.innerHTML = '<div class="wrap"><div class="ftr-top"><div><img class="logo" src="'+U("assets/logo.webp")+'" alt="bfoundr" width="2000" height="667"><div class="tagl">Be a Founder.<br>Build Beyond Borders.</div><p class="sm">A creative and digital technology company turning ideas into impact — from Welivitta, Colombo to the world.</p>'+socials()+'<form class="ftr-news" data-news><input type="email" required placeholder="Your email for insights" aria-label="Email address"><button type="submit">Join</button></form></div>'+
+      '<div><h5>Explore</h5><ul>'+NAV.map(function(n){return '<li><a href="'+U(n[0])+'">'+n[1]+'</a></li>'}).join("")+'</ul></div>'+
+      '<div><h5>Services</h5><ul>'+(BF.services||[]).map(function(s){return '<li><a href="'+U("services/")+'#'+s.id+'">'+s.title.split(" & ")[0].replace(" Development","").replace(" Solutions","")+'</a></li>'}).join("")+'</ul></div>'+
       '<div><h5>Say hello</h5><ul><li><a href="tel:+94704551111">+94 70 455 1111</a></li><li><a href="mailto:hello@bfoundr.com">hello@bfoundr.com</a></li><li><a href="https://bfoundr.com">bfoundr.com</a></li><li style="color:#9a9a9a">'+LOCATION+'</li></ul></div></div>'+
-      '<div class="ftr-bot"><span>© '+new Date().getFullYear()+' bfoundr. Ideas into Impact.</span><span class="legal-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></span><button class="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div><div class="ftr-word" aria-hidden="true">bfoundr</div>';
+      '<div class="ftr-bot"><span>© '+new Date().getFullYear()+' bfoundr. Ideas into Impact.</span><span class="legal-links"><a href="'+U("privacy/")+'">Privacy Policy</a><a href="'+U("terms/")+'">Terms of Use</a></span><button class="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div><div class="ftr-word" aria-hidden="true">bfoundr</div>';
     document.body.appendChild(f);
     $(".to-top",f).addEventListener("click",function(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
   }
 
   /* ---------- loader ---------- */
   function loader(done){
-    if(page!=="home" || ss.get("bf-loaded") || reduce){done();return}
-    ss.set("bf-loaded","1");
+    var first = !ss.get("bf-loaded"); ss.set("bf-loaded","1");
+    if(page!=="home" || !first || reduce || document.documentElement.classList.contains("pt-in")){done();return}
     var l = document.createElement("div"); l.className="loader";
     l.innerHTML = '<div class="loader-in">'+mark()+'<div class="loader-word"><span>bfoundr</span></div></div><div class="loader-count">000</div>';
     document.body.appendChild(l); document.documentElement.style.overflow="hidden";
@@ -118,25 +121,35 @@
   }
 
   /* ---------- page transitions ---------- */
+  // Leaving: stripes cover the screen, then we navigate.
+  // Arriving: an inline <head> script adds html.pt-in BEFORE first paint, so the new page
+  // starts already covered (no flash of content, no second animation) and we only uncover it.
   function transitions(){
-    var pt = document.createElement("div"); pt.className="pt"; pt.innerHTML="<i></i><i></i><i></i><i></i><i></i>";
+    var root = document.documentElement, leaving = false;
+    var pt = document.createElement("div"); pt.className="pt"; pt.setAttribute("aria-hidden","true"); pt.innerHTML="<i></i><i></i><i></i><i></i><i></i>";
     document.body.appendChild(pt);
-    if(ss.get("bf-pt")==="1" && !reduce){
-      pt.classList.add("cover","initial"); ss.set("bf-pt","0");
-      requestAnimationFrame(function(){requestAnimationFrame(function(){pt.classList.remove("initial");pt.classList.remove("cover")})});
+    if(root.classList.contains("pt-in")){
+      pt.classList.add("cover","initial");
+      root.classList.remove("pt-in");
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ pt.classList.remove("initial","cover"); }); });
     }
+    ss.set("bf-pt","0");
+    var norm = function(p){ return p.replace(/index\.html$/,""); };
     document.addEventListener("click",function(e){
-      var a = e.target.closest && e.target.closest("a"); if(!a) return;
-      var href = a.getAttribute("href")||"";
-      if(reduce || a.target==="_blank" || e.metaKey || e.ctrlKey || e.shiftKey || !/\.html(#.*)?$/.test(href) || href.indexOf("http")===0) return;
-      var here = location.pathname.split("/").pop()||"index.html";
-      if(href.split("#")[0]===here){ return; }
-      e.preventDefault(); ss.set("bf-pt","1");
+      var a = e.target.closest && e.target.closest("a[href]"); if(!a) return;
+      if(reduce || e.defaultPrevented || a.target==="_blank" || a.hasAttribute("download") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      var url; try{ url = new URL(a.getAttribute("href"), location.href); }catch(x){ return; }
+      if(url.origin!==location.origin || !/^https?:$/.test(url.protocol)) return;
+      if(norm(url.pathname)===norm(location.pathname)) return;      // same page: let #hash links scroll normally
+      e.preventDefault();
+      if(leaving) return; leaving = true;
+      ss.set("bf-pt","1");
       document.body.classList.remove("menu-open");
-      pt.classList.add("cover");
-      setTimeout(function(){location.href=href},620);
+      pt.classList.remove("initial"); pt.classList.add("cover");
+      setTimeout(function(){ location.href = url.href; }, 650);
     });
-    window.addEventListener("pageshow",function(e){if(e.persisted) pt.classList.remove("cover")});
+    // returning with the back button (page restored from cache): make sure it's uncovered
+    window.addEventListener("pageshow",function(e){ if(e.persisted){ leaving=false; ss.set("bf-pt","0"); pt.classList.remove("cover","initial"); root.classList.remove("pt-in"); } });
   }
 
   /* ---------- header scroll ---------- */
@@ -251,7 +264,7 @@
     var list=$(".svc-list");
     if(list && BF.services){
       list.innerHTML = BF.services.map(function(s){
-        return '<a class="svc-row" href="services.html#'+s.id+'" data-id="'+s.id+'" data-reveal><span class="n">'+s.n+'</span><h3>'+s.title+'</h3><p>'+s.short+'</p><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
+        return '<a class="svc-row" href="'+U("services/")+'#'+s.id+'" data-id="'+s.id+'" data-reveal><span class="n">'+s.n+'</span><h3>'+s.title+'</h3><p>'+s.short+'</p><span class="go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>';
       }).join("");
       var pv=document.createElement("div");pv.className="svc-preview";document.body.appendChild(pv);
       var px=0,py=0,qx=0,qy=0,run=false;
@@ -293,7 +306,7 @@
     modal.show('<div class="cs-hero">'+vis(p.vis,p.theme,p)+'</div><div class="cs-body"><div class="cs-top"><div><span class="eyebrow">'+p.cat+' · '+p.year+'</span><h2 class="h2" style="margin-top:18px">'+p.title+'</h2><p class="lead" style="margin-top:16px">'+p.sub+'</p></div><dl class="cs-info"><div><dt>Services</dt><dd>'+p.services+'</dd></div><div><dt>Sector</dt><dd>'+p.sector+'</dd></div><div><dt>Year</dt><dd>'+p.year+'</dd></div><div><dt>Live</dt><dd>'+(p.url?'<a class="cs-url" href="'+p.url+'" target="_blank" rel="noopener">'+p.urlLabel+' ↗</a>':"bfoundr, Welivitta")+'</dd></div></dl></div>'+
       sec("01","Challenge",p.challenge)+sec("02","Concept",p.concept)+sec("03","Execution",p.execution)+sec("04","Outcome",p.outcome)+
       '<div class="cs-metrics">'+p.metrics.map(function(m){return '<div><b>'+m[0]+'</b><span>'+m[1]+'</span></div>'}).join("")+'</div>'+
-      '<div class="cs-nav"><span class="hero-actions"><a class="btn" href="contact.html">Start a similar project '+ARR+'</a>'+(p.url?'<a class="btn ghost" href="'+p.url+'" target="_blank" rel="noopener">Visit '+p.urlLabel+' ↗</a>':'')+'</span><button class="btn ghost" data-next="'+nx.id+'">Next: '+nx.title+' '+ARR+'</button></div></div>');
+      '<div class="cs-nav"><span class="hero-actions"><a class="btn" href="'+U("contact/")+'">Start a similar project '+ARR+'</a>'+(p.url?'<a class="btn ghost" href="'+p.url+'" target="_blank" rel="noopener">Visit '+p.urlLabel+' ↗</a>':'')+'</span><button class="btn ghost" data-next="'+nx.id+'">Next: '+nx.title+' '+ARR+'</button></div></div>');
     $("[data-next]",modal).addEventListener("click",function(){openCase(this.dataset.next)});
   }
   function work(){
@@ -316,7 +329,7 @@
       return '<section class="svc-block" id="'+s.id+'"><div class="hd"><div><span class="n">'+s.n+' / 07</span><h2 class="h2" data-reveal>'+s.title+'</h2></div><p class="muted" data-reveal data-d=".1">'+s.short+'</p></div>'+
       '<div class="vis-box mask-img">'+vis(s.vis,s.theme)+'</div>'+
       '<div class="svc-detail" data-reveal><div><h4>What we offer</h4><ul>'+s.offers.map(function(o){return '<li>'+o+'</li>'}).join("")+'</ul></div><div><h4>The problem it solves</h4><p>'+s.problem+'</p></div><div><h4>How it helps your business</h4><p>'+s.helps+'</p></div><div><h4>What you can achieve</h4><p>'+s.achieve+'</p></div></div>'+
-      '<div class="mt-s"><a class="link" href="contact.html">Discuss '+s.title.split(" ")[0].toLowerCase()+' project '+ARR+'</a></div></section>';
+      '<div class="mt-s"><a class="link" href="'+U("contact/")+'">Discuss '+s.title.split(" ")[0].toLowerCase()+' project '+ARR+'</a></div></section>';
     }).join("");
     var side=$(".svc-side ol");
     side.innerHTML=BF.services.map(function(s){return '<li><a href="#'+s.id+'"><span>'+s.n+'</span>'+s.title.split(" & ")[0]+'</a></li>'}).join("");
@@ -346,7 +359,7 @@
     var p=BF.posts.filter(function(x){return x.id===id})[0];
     var b=p.body.slice(); var mid=Math.ceil(b.length/2);
     var html=b.slice(0,mid).map(function(x){return "<p>"+x+"</p>"}).join("")+'<blockquote>“'+p.quote+'”</blockquote>'+b.slice(mid).map(function(x){return "<p>"+x+"</p>"}).join("");
-    reader.show('<div class="cs-hero">'+vis("art",p.theme,p)+'</div><div class="cs-body"><article><span class="eyebrow">'+p.cat+' · '+p.read+' read</span><h2>'+p.title+'</h2><p class="lead" style="font-size:20px">'+p.ex+'</p>'+html+'<hr class="hr" style="margin:48px 0 28px"><div class="row-between"><span class="muted" style="font-size:14px">bfoundr Insights · '+p.date+'</span><a class="btn" href="contact.html">Talk to us '+ARR+'</a></div></article></div>');
+    reader.show('<div class="cs-hero">'+vis("art",p.theme,p)+'</div><div class="cs-body"><article><span class="eyebrow">'+p.cat+' · '+p.read+' read</span><h2>'+p.title+'</h2><p class="lead" style="font-size:20px">'+p.ex+'</p>'+html+'<hr class="hr" style="margin:48px 0 28px"><div class="row-between"><span class="muted" style="font-size:14px">bfoundr Insights · '+p.date+'</span><a class="btn" href="'+U("contact/")+'">Talk to us '+ARR+'</a></div></article></div>');
   }
   function insights(){
     var g=$(".post-grid"); if(!g) return;

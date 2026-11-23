@@ -8,7 +8,10 @@ Animated multi-page website for bfoundr, a creative and digital technology compa
 Home · About · Services · Our Work · Industries · Insights · Contact · Privacy · Terms
 
 ## Structure
-- `*.html` — pages
+Clean URLs — every page lives in its own folder:
+`/` · `/about/` · `/services/` · `/work/` · `/industries/` · `/insights/` · `/contact/` · `/privacy/` · `/terms/`
+
+- `index.html`, `*/index.html` — pages (`404.html` redirects old `/page.html` links)
 - `css/style.css` — shared styles (brand colours: `#FFFFFF`, `#080808`, `#FF6500`, `#F2F2F2`)
 - `js/data.js` — editable content: services, projects, industries, articles
 - `js/main.js` — header/footer, animations, portfolio, insights, enquiry form
@@ -18,7 +21,7 @@ Home · About · Services · Our Work · Industries · Insights · Contact · Pr
 Static site, no build step:
 
 ```bash
-python3 -m http.server 5173
+python3 serve.py
 ```
 
 Then open http://localhost:5173.
