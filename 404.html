@@ -8,7 +8,7 @@
 <script>
   // Old links like /about.html or /work.html#x -> /about/ , /work/#x
   (function(){
-    var m = location.pathname.match(/^(.*\/)(index|about|services|work|industries|insights|contact|privacy|terms)\.html$/);
+    var m = location.pathname.match(/^(.*\/)(index|about|services|work|industries|insights|contact|privacy|terms|cookies)\.html$/);
     if(m){ location.replace(m[1] + (m[2]==="index" ? "" : m[2] + "/") + location.search + location.hash); }
   })();
 </script>

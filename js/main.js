@@ -106,7 +106,7 @@
       '<div><h5>Explore</h5><ul>'+NAV.map(function(n){return '<li><a href="'+U(n[0])+'">'+n[1]+'</a></li>'}).join("")+'</ul></div>'+
       '<div><h5>Services</h5><ul>'+(BF.services||[]).map(function(s){return '<li><a href="'+U("services/")+'#'+s.id+'">'+s.title.split(" & ")[0].replace(" Development","").replace(" Solutions","")+'</a></li>'}).join("")+'</ul></div>'+
       '<div><h5>Say hello</h5><ul><li><a href="tel:+94704551111">+94 70 455 1111</a></li><li><a href="mailto:hello@bfoundr.com">hello@bfoundr.com</a></li><li><a href="https://bfoundr.com">bfoundr.com</a></li><li style="color:#9a9a9a">'+LOCATION+'</li></ul></div></div>'+
-      '<div class="ftr-bot"><span>© '+new Date().getFullYear()+' bfoundr. Ideas into Impact.</span><span class="legal-links"><a href="'+U("privacy/")+'">Privacy Policy</a><a href="'+U("terms/")+'">Terms of Use</a></span><button class="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div><div class="ftr-word" aria-hidden="true">bfoundr</div>';
+      '<div class="ftr-bot"><span>© '+new Date().getFullYear()+' bfoundr. Ideas into Impact.</span><span class="legal-links"><a href="'+U("privacy/")+'">Privacy Policy</a><a href="'+U("terms/")+'">Terms of Use</a><a href="'+U("cookies/")+'">Cookie Policy</a><button type="button" data-cookie-settings>Cookie settings</button></span><button class="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div><div class="ftr-word" aria-hidden="true">bfoundr</div>';
     document.body.appendChild(f);
     $(".to-top",f).addEventListener("click",function(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
   }
@@ -246,12 +246,22 @@
 
   /* ---------- home ---------- */
   function home(){
-    var orb = $(".hero-orb .mark");
-    if(orb && !reduce){
-      var tx=0,ty=0,cx=0,cy=0,sy=0;
-      document.addEventListener("mousemove",function(e){tx=(e.clientX/innerWidth-.5)*30;ty=(e.clientY/innerHeight-.5)*30});
-      window.addEventListener("scroll",function(){sy=window.scrollY},{passive:true});
-      (function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;orb.style.transform="translate("+cx+"px,"+(cy+sy*.18)+"px) rotate("+(sy*.02)+"deg)";requestAnimationFrame(loop)})();
+    // Stripe Assemble: after the intro, each stripe of the "o" drifts with the mouse
+    // and the stripes pull apart a little as you scroll away
+    var saBars = $$(".sa-mark i"), saHero = $(".hero");
+    if(saBars.length && !reduce){
+      var K = [-9, 6, -12, 8, -5], D = [-1, 1, -1, 1, -1], tx = 0, cx = 0, sy = 0, vis = true;
+      document.addEventListener("mousemove", function(e){ tx = e.clientX / innerWidth - .5; });
+      window.addEventListener("scroll", function(){ sy = window.scrollY; }, { passive:true });
+      if("IntersectionObserver" in window) new IntersectionObserver(function(en){ vis = en[0].isIntersecting; }).observe(saHero);
+      (function loop(){
+        if(vis){
+          cx += (tx - cx) * .06;
+          var p = Math.min(1, sy / (saHero.offsetHeight || 1));
+          saBars.forEach(function(b, i){ b.style.translate = (cx * K[i] + D[i] * p * 60).toFixed(2) + "% 0"; });
+        }
+        requestAnimationFrame(loop);
+      })();
     }
     // journey progress
     var jr = $(".journey-wrap");
@@ -406,7 +416,7 @@
       if(!inp.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value)){inp.focus();return}
       btn.disabled=true; btn.classList.add("loading");
       w3f({subject:"New newsletter subscriber — bfoundr.com", from_name:"bfoundr website", email:inp.value, message:"Please add "+inp.value+" to the bfoundr Insights newsletter."})
-        .then(function(){ inp.value=""; inp.placeholder="Thank you — you’re on the list."; if(ok){ok.textContent="Thank you — you’re on the list.";ok.classList.add("on")} })
+        .then(function(){ if(window.BFConsent) BFConsent.track("sign_up",{method:"newsletter"}); inp.value=""; inp.placeholder="Thank you — you’re on the list."; if(ok){ok.textContent="Thank you — you’re on the list.";ok.classList.add("on")} })
         .catch(function(){ if(ok){ok.textContent="Sorry, that didn’t go through. Please try again or email hello@bfoundr.com.";ok.classList.add("on")} else inp.placeholder="Couldn’t subscribe — try again"; })
         .then(function(){ btn.disabled=false; btn.classList.remove("loading") });
     })});
@@ -438,6 +448,7 @@
       $("[data-wa]").href="https://wa.me/94704551111?text="+encodeURIComponent(body);
       var first=E.name.value.trim().split(" ")[0], suc=$(".success",form), btn=this;
       var done=function(sent){
+        if(sent && window.BFConsent) BFConsent.track("generate_lead",{form:"project_enquiry", services:v("service")});
         $("h3",suc).innerHTML = sent ? "Thank you, "+first+". Your idea is in good hands." : "Almost there, "+first+".";
         $("p",suc).textContent = sent ? "We’ve received your enquiry and will reply within one working day. Want to talk sooner? Message us on WhatsApp." : "We couldn’t send the form just now. Tap below to send the same message by email or WhatsApp — it’s already written for you.";
         $("[data-mail]",suc).style.display = sent ? "none" : "";
@@ -457,6 +468,16 @@
     show(0);
   }
 
+  /* ---------- cookie policy table (built from the tools actually switched on) ---------- */
+  function cookieTable(){
+    var box=$("[data-cookie-table]"); if(!box || !window.BFConsent) return;
+    var rows=[["bf_consent","bfoundr","Remembers your cookie choice","6 months","Strictly necessary"]];
+    BFConsent.tools().forEach(function(t){ t.cookies.forEach(function(c){ rows.push([c[0],t.name+" ("+t.by+")",c[1],c[2],t.cat==="analytics"?"Analytics":"Marketing"]); }); });
+    box.innerHTML='<div class="ck-wrap"><table class="ck-table"><thead><tr><th>Cookie</th><th>Set by</th><th>Purpose</th><th>Lasts</th><th>Type</th></tr></thead><tbody>'+
+      rows.map(function(r){return "<tr><td>"+r.join("</td><td>")+"</td></tr>"}).join("")+'</tbody></table></div>'+
+      (BFConsent.tools().length?'':'<p class="ck-empty">No analytics or marketing tools are switched on at the moment, so only the strictly necessary cookie is used.</p>');
+  }
+
   /* ---------- marks placed in markup ---------- */
   function marks(){
     $$("[data-mark]").forEach(function(el){el.innerHTML=mark(el.getAttribute("data-mark")||undefined)});
@@ -464,7 +485,7 @@
   }
 
   /* ---------- boot ---------- */
-  header(); footer(); marks(); transitions(); headerScroll(); split();
+  header(); footer(); marks(); cookieTable(); transitions(); headerScroll(); split();
   home(); work(); services(); industries(); insights(); news(); contact();
   loader(function(){ document.body.classList.add("ready"); reveal(); cursor(); });
 })();
