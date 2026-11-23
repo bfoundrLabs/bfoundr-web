@@ -5,7 +5,7 @@
 Animated multi-page website for bfoundr, a creative and digital technology company in Colombo, Sri Lanka.
 
 ## Pages
-Home · About · Services · Our Work · Industries · Insights · Contact
+Home · About · Services · Our Work · Industries · Insights · Contact · Privacy · Terms
 
 ## Structure
 - `*.html` — pages
@@ -23,6 +23,6 @@ python3 -m http.server 5173
 
 Then open http://localhost:5173.
 
-> Portfolio projects and Insights articles in `js/data.js` are sample content — replace before launch.
+> Insights articles in `js/data.js` are drafts — review before launch. Forms are sent via Web3Forms.
 
-+94 70 455 1111 · bfoundr.com · Colombo, Sri Lanka
++94 70 455 1111 · bfoundr.com · Welivitta, Colombo, Sri Lanka

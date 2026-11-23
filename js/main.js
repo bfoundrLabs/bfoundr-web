@@ -20,6 +20,27 @@
   var ARR = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   BF.ARR = ARR;
 
+  /* ---------- contact + social ---------- */
+  var W3F_KEY = "a24d14e7-29dc-4a5a-8d04-c66bb789927d"; // Web3Forms public access key
+  var LOCATION = "Welivitta, Colombo, Sri Lanka";
+  var SOCIAL = [
+    ["Instagram","https://www.instagram.com/bfoundr.labs",'<path d="M7.5 2.5h9a5 5 0 0 1 5 5v9a5 5 0 0 1-5 5h-9a5 5 0 0 1-5-5v-9a5 5 0 0 1 5-5zm0 2a3 3 0 0 0-3 3v9a3 3 0 0 0 3 3h9a3 3 0 0 0 3-3v-9a3 3 0 0 0-3-3zM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 2a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5zM17.3 5.6a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2z"/>'],
+    ["LinkedIn","https://www.linkedin.com/company/randbholdings/",'<path d="M4 9h3.2v11H4zM5.6 3.5a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10 9h3.1v1.5c.5-.9 1.7-1.8 3.4-1.8 3.3 0 3.9 2.1 3.9 4.9V20h-3.2v-5.6c0-1.4 0-3.1-1.9-3.1s-2.2 1.5-2.2 3V20H10z"/>'],
+    ["TikTok","https://www.tiktok.com/@bfoundr",'<path d="M16.2 3c.4 2.4 1.9 4 4.3 4.2v3.3c-1.6 0-3-.5-4.3-1.3v6.4a5.6 5.6 0 1 1-5.6-5.6l.9.1v3.4a2.3 2.3 0 1 0 1.5 2.1V3z"/>'],
+    ["X","https://x.com/bfoundrLabs",'<path d="M17.6 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.2 21H2.1l7.3-8.3L1.8 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.6 4.7H5.8z"/>'],
+    ["Facebook","https://www.facebook.com/share/19khcAoMS4/",'<path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/>']
+  ];
+  function socials(cls){
+    return '<div class="socials '+(cls||"")+'">'+SOCIAL.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener" aria-label="bfoundr on '+s[0]+'" title="'+s[0]+'"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">'+s[2]+'</svg></a>'}).join("")+'</div>';
+  }
+  BF.socials = socials;
+  function w3f(data){
+    data.access_key = W3F_KEY;
+    return fetch("https://api.web3forms.com/submit",{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)})
+      .then(function(r){return r.json()})
+      .then(function(j){ if(!j || !j.success) throw new Error((j&&j.message)||"Send failed"); return j; });
+  }
+
   function vis(type, theme, o){
     o = o || {}; var inner = "";
     switch(type){
@@ -30,7 +51,7 @@
       case "web":
         inner = '<div class="v-web"><div class="bar"><i></i><i></i><i></i></div><div class="pg"><div class="nv"><b></b><span><i></i><i></i><i></i></span></div><div class="hl">'+(o.hd||'Ideas into <em>impact</em>.')+'</div><div class="ln"></div><div class="ln s"></div><div class="gr"><i></i><i></i></div></div></div>'; break;
       case "app":
-        inner = '<div class="v-app"><div class="v-phone"><div class="sc"><div class="nt"></div><div class="bal"><small>Balance</small>Rs 248,500</div><div class="crd"></div><div class="row"></div><div class="row"></div><div class="row"></div></div></div><div class="v-phone alt"><div class="sc"><div class="nt"></div><div class="crd"></div><div class="row"></div><div class="row"></div></div></div></div>'; break;
+        inner = '<div class="v-app"><div class="v-phone"><div class="sc"><div class="nt"></div><div class="bal"><small>'+(o.appSmall||"Balance")+'</small>'+(o.appBig||"Rs 248,500")+'</div><div class="crd"></div><div class="row"></div><div class="row"></div><div class="row"></div></div></div><div class="v-phone alt"><div class="sc"><div class="nt"></div><div class="crd"></div><div class="row"></div><div class="row"></div></div></div></div>'; break;
       case "dash":
         var bars=""; [40,62,48,75,58,88,70,95,80,100].forEach(function(h,i){bars+='<i style="height:'+h+'%;animation-delay:'+(i*.06)+'s"></i>'});
         inner = '<div class="v-dash"><div class="k o"><small>Growth</small><b>+128%</b></div><div class="k"><small>Orders</small><b>4,812</b></div><div class="k"><small>Markets</small><b>06</b></div><div class="ch">'+bars+'</div></div>'; break;
@@ -40,6 +61,8 @@
         inner = '<div class="v-growth"><div class="top"><b>Reach</b><span>▲ Growing</span></div><svg viewBox="0 0 300 120"><defs><linearGradient id="gfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6500" stop-opacity=".25"/><stop offset="1" stop-color="#FF6500" stop-opacity="0"/></linearGradient></defs><path class="a" d="M0 110 C40 100 60 95 90 80 S150 70 180 52 S240 30 300 8 L300 120 L0 120Z"/><path class="l" d="M0 110 C40 100 60 95 90 80 S150 70 180 52 S240 30 300 8"/></svg></div>'; break;
       case "code":
         inner = '<div class="v-code"><span class="c">// ideas into impact</span><br><span class="k">const</span> idea = <span class="s">"your vision"</span>;<br><span class="k">await</span> bfoundr.design(idea);<br><span class="k">await</span> bfoundr.build();<br>bfoundr.grow({ borders: <span class="k">false</span> });<span class="cur"></span></div>'; break;
+      case "card":
+        inner = '<div class="v-card"><div class="lc"><div class="lc-top"><b>OneCard</b><span>UK</span></div><div class="lc-name">One card.<small>Every local shop.</small></div><div class="bc"></div><div class="lc-code">OC-BK3E-D2BT</div></div><div class="lc-chip"><b>+12 points</b><small>Free coffee unlocked</small></div></div>'; break;
       case "media":
         inner = '<div class="v-media"><i></i><i></i><i></i><i></i></div>'; break;
       case "art":
@@ -59,7 +82,7 @@
     h.innerHTML = '<div class="wrap hdr-in"><a href="index.html" class="brand" aria-label="bfoundr home"><img src="assets/logo.webp" alt="bfoundr" width="2000" height="667"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="contact.html" class="btn cta" data-magnetic>Start a project</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
     document.body.prepend(h);
     var m = document.createElement("div"); m.className="menu"; m.setAttribute("aria-hidden","true");
-    m.innerHTML = '<ul>'+mlinks+'</ul><div class="menu-foot"><a href="tel:+94704551111">+94 70 455 1111</a><span>Colombo, Sri Lanka</span><a href="https://bfoundr.com">bfoundr.com</a></div>';
+    m.innerHTML = '<ul>'+mlinks+'</ul><div class="menu-foot"><div class="mf-row"><a href="tel:+94704551111">+94 70 455 1111</a><span>'+LOCATION+'</span><a href="https://bfoundr.com">bfoundr.com</a></div>'+socials()+'</div>';
     document.body.appendChild(m);
     var b = $(".burger",h);
     b.addEventListener("click",function(){
@@ -70,11 +93,11 @@
   }
   function footer(){
     var f = document.createElement("footer"); f.className="ftr";
-    f.innerHTML = '<div class="wrap"><div class="ftr-top"><div><img class="logo" src="assets/logo.webp" alt="bfoundr" width="2000" height="667"><div class="tagl">Be a Founder.<br>Build Beyond Borders.</div><p class="sm">A creative and digital technology company turning ideas into impact — from Colombo to the world.</p><form class="ftr-news" data-news><input type="email" required placeholder="Your email for insights" aria-label="Email address"><button type="submit">Join</button></form></div>'+
+    f.innerHTML = '<div class="wrap"><div class="ftr-top"><div><img class="logo" src="assets/logo.webp" alt="bfoundr" width="2000" height="667"><div class="tagl">Be a Founder.<br>Build Beyond Borders.</div><p class="sm">A creative and digital technology company turning ideas into impact — from Welivitta, Colombo to the world.</p>'+socials()+'<form class="ftr-news" data-news><input type="email" required placeholder="Your email for insights" aria-label="Email address"><button type="submit">Join</button></form></div>'+
       '<div><h5>Explore</h5><ul>'+NAV.map(function(n){return '<li><a href="'+n[0]+'">'+n[1]+'</a></li>'}).join("")+'</ul></div>'+
       '<div><h5>Services</h5><ul>'+(BF.services||[]).map(function(s){return '<li><a href="services.html#'+s.id+'">'+s.title.split(" & ")[0].replace(" Development","").replace(" Solutions","")+'</a></li>'}).join("")+'</ul></div>'+
-      '<div><h5>Say hello</h5><ul><li><a href="tel:+94704551111">+94 70 455 1111</a></li><li><a href="mailto:hello@bfoundr.com">hello@bfoundr.com</a></li><li><a href="https://bfoundr.com">bfoundr.com</a></li><li style="color:#9a9a9a">Colombo, Sri Lanka</li></ul></div></div>'+
-      '<div class="ftr-bot"><span>© '+new Date().getFullYear()+' bfoundr. Ideas into Impact.</span><span>Built in Sri Lanka. Ready for the World.</span><button class="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div><div class="ftr-word" aria-hidden="true">bfoundr</div>';
+      '<div><h5>Say hello</h5><ul><li><a href="tel:+94704551111">+94 70 455 1111</a></li><li><a href="mailto:hello@bfoundr.com">hello@bfoundr.com</a></li><li><a href="https://bfoundr.com">bfoundr.com</a></li><li style="color:#9a9a9a">'+LOCATION+'</li></ul></div></div>'+
+      '<div class="ftr-bot"><span>© '+new Date().getFullYear()+' bfoundr. Ideas into Impact.</span><span class="legal-links"><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></span><button class="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div><div class="ftr-word" aria-hidden="true">bfoundr</div>';
     document.body.appendChild(f);
     $(".to-top",f).addEventListener("click",function(){window.scrollTo({top:0,behavior:reduce?"auto":"smooth"})});
   }
@@ -267,10 +290,10 @@
     if(!modal) modal = ensureModal();
     var ps=BF.projects, i=ps.findIndex(function(p){return p.id===id}), p=ps[i], nx=ps[(i+1)%ps.length];
     var sec=function(n,t,x){return '<div class="cs-sec"><h4><b>'+n+'</b>'+t+'</h4><p>'+x+'</p></div>'};
-    modal.show('<div class="cs-hero">'+vis(p.vis,p.theme,p)+'</div><div class="cs-body"><div class="cs-top"><div><span class="eyebrow">'+p.cat+' · '+p.year+'</span><h2 class="h2" style="margin-top:18px">'+p.title+'</h2><p class="lead" style="margin-top:16px">'+p.sub+'</p></div><dl class="cs-info"><div><dt>Services</dt><dd>'+p.services+'</dd></div><div><dt>Sector</dt><dd>'+p.sector+'</dd></div><div><dt>Year</dt><dd>'+p.year+'</dd></div><div><dt>Studio</dt><dd>bfoundr, Colombo</dd></div></dl></div>'+
+    modal.show('<div class="cs-hero">'+vis(p.vis,p.theme,p)+'</div><div class="cs-body"><div class="cs-top"><div><span class="eyebrow">'+p.cat+' · '+p.year+'</span><h2 class="h2" style="margin-top:18px">'+p.title+'</h2><p class="lead" style="margin-top:16px">'+p.sub+'</p></div><dl class="cs-info"><div><dt>Services</dt><dd>'+p.services+'</dd></div><div><dt>Sector</dt><dd>'+p.sector+'</dd></div><div><dt>Year</dt><dd>'+p.year+'</dd></div><div><dt>Live</dt><dd>'+(p.url?'<a class="cs-url" href="'+p.url+'" target="_blank" rel="noopener">'+p.urlLabel+' ↗</a>':"bfoundr, Welivitta")+'</dd></div></dl></div>'+
       sec("01","Challenge",p.challenge)+sec("02","Concept",p.concept)+sec("03","Execution",p.execution)+sec("04","Outcome",p.outcome)+
       '<div class="cs-metrics">'+p.metrics.map(function(m){return '<div><b>'+m[0]+'</b><span>'+m[1]+'</span></div>'}).join("")+'</div>'+
-      '<div class="cs-nav"><a class="btn" href="contact.html">Start a similar project '+ARR+'</a><button class="btn ghost" data-next="'+nx.id+'">Next: '+nx.title+' '+ARR+'</button></div></div>');
+      '<div class="cs-nav"><span class="hero-actions"><a class="btn" href="contact.html">Start a similar project '+ARR+'</a>'+(p.url?'<a class="btn ghost" href="'+p.url+'" target="_blank" rel="noopener">Visit '+p.urlLabel+' ↗</a>':'')+'</span><button class="btn ghost" data-next="'+nx.id+'">Next: '+nx.title+' '+ARR+'</button></div></div>');
     $("[data-next]",modal).addEventListener("click",function(){openCase(this.dataset.next)});
   }
   function work(){
@@ -342,12 +365,17 @@
     })});
   }
 
-  /* ---------- newsletter ---------- */
+  /* ---------- newsletter (Web3Forms) ---------- */
   function news(){
     $$("[data-news]").forEach(function(fm){fm.addEventListener("submit",function(e){
-      e.preventDefault(); var ok=fm.parentNode.querySelector(".nl-ok");
-      var inp=$("input",fm); inp.value=""; inp.placeholder="Thank you — you’re on the list.";
-      if(ok) ok.classList.add("on");
+      e.preventDefault();
+      var inp=$("input[type=email]",fm), btn=$("button",fm), ok=fm.parentNode.querySelector(".nl-ok");
+      if(!inp.value || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(inp.value)){inp.focus();return}
+      btn.disabled=true; btn.classList.add("loading");
+      w3f({subject:"New newsletter subscriber — bfoundr.com", from_name:"bfoundr website", email:inp.value, message:"Please add "+inp.value+" to the bfoundr Insights newsletter."})
+        .then(function(){ inp.value=""; inp.placeholder="Thank you — you’re on the list."; if(ok){ok.textContent="Thank you — you’re on the list.";ok.classList.add("on")} })
+        .catch(function(){ if(ok){ok.textContent="Sorry, that didn’t go through. Please try again or email hello@bfoundr.com.";ok.classList.add("on")} else inp.placeholder="Couldn’t subscribe — try again"; })
+        .then(function(){ btn.disabled=false; btn.classList.remove("loading") });
     })});
   }
 
@@ -375,19 +403,32 @@
       var subj="New project enquiry — "+E.name.value;
       $("[data-mail]").href="mailto:hello@bfoundr.com?subject="+encodeURIComponent(subj)+"&body="+encodeURIComponent(body);
       $("[data-wa]").href="https://wa.me/94704551111?text="+encodeURIComponent(body);
-      $(".success h3 span").textContent=E.name.value.split(" ")[0];
-      $(".form-steps",form).style.display="none"; $(".success",form).classList.add("on");
+      var first=E.name.value.trim().split(" ")[0], suc=$(".success",form), btn=this;
+      var done=function(sent){
+        $("h3",suc).innerHTML = sent ? "Thank you, "+first+". Your idea is in good hands." : "Almost there, "+first+".";
+        $("p",suc).textContent = sent ? "We’ve received your enquiry and will reply within one working day. Want to talk sooner? Message us on WhatsApp." : "We couldn’t send the form just now. Tap below to send the same message by email or WhatsApp — it’s already written for you.";
+        $("[data-mail]",suc).style.display = sent ? "none" : "";
+        $(".form-steps",form).style.display="none"; suc.classList.add("on");
+      };
+      if(E.botcheck && E.botcheck.checked){ done(true); return; }
+      btn.classList.add("loading"); btn.disabled=true; btn.innerHTML="Sending…";
+      w3f({subject:subj, from_name:"bfoundr website", replyto:E.email.value, name:E.name.value, email:E.email.value,
+           phone:E.phone.value||"-", company:E.company.value||"-", services:v("service"), stage:v("stage")||"-",
+           budget:v("budget")||"Not sure", timeline:v("timeline")||"Flexible", message:E.message.value})
+        .then(function(){done(true)}).catch(function(){done(false)})
+        .then(function(){btn.classList.remove("loading");btn.disabled=false;btn.innerHTML="Send enquiry "+ARR});
     });
     $("[data-prev]",form).addEventListener("click",function(){if(cur>0)show(cur-1)});
     $("[data-restart]",form).addEventListener("click",function(){form.reset();$(".success",form).classList.remove("on");$(".form-steps",form).style.display="";show(0)});
     form.addEventListener("submit",function(e){e.preventDefault()});
     show(0);
-    var ck=$(".clock b");
-    if(ck){var t=function(){try{ck.textContent=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",second:"2-digit",timeZone:"Asia/Colombo"}).format(new Date())}catch(e){ck.textContent=new Date().toLocaleTimeString()}};t();setInterval(t,1000)}
   }
 
   /* ---------- marks placed in markup ---------- */
-  function marks(){ $$("[data-mark]").forEach(function(el){el.innerHTML=mark(el.getAttribute("data-mark")||undefined)}) }
+  function marks(){
+    $$("[data-mark]").forEach(function(el){el.innerHTML=mark(el.getAttribute("data-mark")||undefined)});
+    $$("[data-socials]").forEach(function(el){el.innerHTML=socials(el.getAttribute("data-socials"))});
+  }
 
   /* ---------- boot ---------- */
   header(); footer(); marks(); transitions(); headerScroll(); split();
