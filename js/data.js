@@ -48,7 +48,7 @@ BF.services = [
 ];
 
 BF.projects = [
-  { id:"parcelbuddy", title:"ParcelBuddy", cat:"Mobile App", year:"2026", vis:"app", theme:"orange", appSmall:"Your delivery", appBig:"Colombo → Kandy",
+  { id:"parcelbuddy", title:"ParcelBuddy", cat:"Mobile App", year:"2026", vis:"shot", img:"parcelbuddy", theme:"orange", appSmall:"Your delivery", appBig:"Colombo → Kandy",
     url:"https://parcelbuddy.lk", urlLabel:"parcelbuddy.lk",
     sub:"Peer-to-peer parcel delivery across Sri Lanka — a web platform plus iOS and Android apps.",
     services:"Product Design, Web Platform, iOS & Android Apps", sector:"Logistics · Sri Lanka",
@@ -58,7 +58,7 @@ BF.projects = [
     outcome:"ParcelBuddy is live at parcelbuddy.lk and in both app stores, offering personal delivery “from Colombo to Kandy, Galle to Jaffna.”",
     metrics:[["0%","Platform commission"],["100%","Of the reward kept by the courier"],["2","App stores — iOS & Android"]] },
 
-  { id:"onecard", title:"OneCard UK", cat:"Digital Product", year:"2026", vis:"card", theme:"black",
+  { id:"onecard", title:"OneCard UK", cat:"Digital Product", year:"2026", vis:"shot", img:"onecard", theme:"black",
     url:"https://onecarduk.shop", urlLabel:"onecarduk.shop",
     sub:"One loyalty card for every independent shop on the UK high street.",
     services:"Product Design, Customer & Shop Apps, POS API, Website", sector:"Retail & Loyalty · United Kingdom",
@@ -68,7 +68,7 @@ BF.projects = [
     outcome:"A complete loyalty platform ready for the high street: sign-up in under a minute with a UK mobile number, three ways for a till to join, and a full handbook and API reference for till suppliers.",
     metrics:[["1","Card for every OneCard shop"],["90","Documented API operations"],["<1 min","Customer sign-up"],["£0","For customers, always"]] },
 
-  { id:"spicylon", title:"Spicylon", cat:"E-commerce", year:"2026", vis:"web", theme:"black", hd:"Real spice. <em>Remarkable</em> flavour.",
+  { id:"spicylon", title:"Spicylon", cat:"E-commerce", year:"2026", vis:"shot", img:"spicylon", theme:"grey", hd:"Real spice. <em>Remarkable</em> flavour.",
     url:"https://spicylon.com", urlLabel:"spicylon.com",
     sub:"An online store taking authentic Ceylon spices from Sri Lanka to the world.",
     services:"E-commerce Website, Product Presentation, Payments", sector:"Food & Export · Sri Lanka & Switzerland",
@@ -78,7 +78,7 @@ BF.projects = [
     outcome:"Spicylon is live at spicylon.com, presenting ISO 22000, GMP and HACCP-certified Ceylon spices to customers worldwide.",
     metrics:[["Worldwide","Delivery"],["3","Food-safety certifications shown"],["2","Countries of operation"]] },
 
-  { id:"kani", title:"kani.lk", cat:"Website", year:"2026", vis:"web", theme:"orange", hd:"Find. Invest. <em>Own.</em>",
+  { id:"kani", title:"kani.lk", cat:"Website", year:"2026", vis:"shot", img:"kani", theme:"black", hd:"Find. Invest. <em>Own.</em>",
     url:"https://kani.lk", urlLabel:"kani.lk",
     sub:"A bilingual land marketplace for Sri Lanka’s Northern and Eastern provinces.",
     services:"Marketplace Platform, Tamil & English UX, Listings", sector:"Real Estate · Sri Lanka",

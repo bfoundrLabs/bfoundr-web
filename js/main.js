@@ -68,6 +68,12 @@
         inner = '<div class="v-card"><div class="lc"><div class="lc-top"><b>OneCard</b><span>UK</span></div><div class="lc-name">One card.<small>Every local shop.</small></div><div class="bc"></div><div class="lc-code">OC-BK3E-D2BT</div></div><div class="lc-chip"><b>+12 points</b><small>Free coffee unlocked</small></div></div>'; break;
       case "media":
         inner = '<div class="v-media"><i></i><i></i><i></i><i></i></div>'; break;
+      case "shot":
+        var dImg = U("assets/work/"+o.img+"-d.webp"), mImg = U("assets/work/"+o.img+"-m.webp");
+        inner = '<div class="v-shot"><div class="v-browser"><div class="bar"><i></i><i></i><i></i><span>'+(o.urlLabel||"")+'</span></div>'+
+          '<img src="'+dImg+'" alt="'+o.title+' website on desktop" width="1440" height="900" loading="lazy" decoding="async"></div>'+
+          '<div class="v-phone2"><img src="'+mImg+'" alt="'+o.title+' website on mobile" width="600" height="1298" loading="lazy" decoding="async"></div></div>';
+        return '<div class="vis vis-shot t-'+theme+'">'+inner+'</div>';
       case "art":
         inner = '<div class="art-vis"><div class="sun"></div><div class="big">'+(o.art||"b")+'</div></div>';
         return '<div class="vis t-'+theme+'" style="place-items:stretch">'+inner+'</div>';
@@ -306,6 +312,9 @@
     modal.show('<div class="cs-hero">'+vis(p.vis,p.theme,p)+'</div><div class="cs-body"><div class="cs-top"><div><span class="eyebrow">'+p.cat+' · '+p.year+'</span><h2 class="h2" style="margin-top:18px">'+p.title+'</h2><p class="lead" style="margin-top:16px">'+p.sub+'</p></div><dl class="cs-info"><div><dt>Services</dt><dd>'+p.services+'</dd></div><div><dt>Sector</dt><dd>'+p.sector+'</dd></div><div><dt>Year</dt><dd>'+p.year+'</dd></div><div><dt>Live</dt><dd>'+(p.url?'<a class="cs-url" href="'+p.url+'" target="_blank" rel="noopener">'+p.urlLabel+' ↗</a>':"bfoundr, Welivitta")+'</dd></div></dl></div>'+
       sec("01","Challenge",p.challenge)+sec("02","Concept",p.concept)+sec("03","Execution",p.execution)+sec("04","Outcome",p.outcome)+
       '<div class="cs-metrics">'+p.metrics.map(function(m){return '<div><b>'+m[0]+'</b><span>'+m[1]+'</span></div>'}).join("")+'</div>'+
+      (p.img ? '<div class="cs-gallery"><figure><div class="v-browser static"><div class="bar"><i></i><i></i><i></i><span>'+p.urlLabel+'</span></div><img src="'+U("assets/work/"+p.img+"-d.webp")+'" alt="'+p.title+' website on desktop" width="1440" height="900" loading="lazy"></div><figcaption>Desktop · '+p.urlLabel+'</figcaption></figure>'+
+        '<figure><div class="v-phone2 static"><img src="'+U("assets/work/"+p.img+"-m.webp")+'" alt="'+p.title+' website on mobile" width="600" height="1298" loading="lazy"></div><figcaption>Mobile</figcaption></figure></div>'+
+        '<p class="cs-note">Screenshots of the live site, November 2026.</p>' : '')+
       '<div class="cs-nav"><span class="hero-actions"><a class="btn" href="'+U("contact/")+'">Start a similar project '+ARR+'</a>'+(p.url?'<a class="btn ghost" href="'+p.url+'" target="_blank" rel="noopener">Visit '+p.urlLabel+' ↗</a>':'')+'</span><button class="btn ghost" data-next="'+nx.id+'">Next: '+nx.title+' '+ARR+'</button></div></div>');
     $("[data-next]",modal).addEventListener("click",function(){openCase(this.dataset.next)});
   }
