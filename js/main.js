@@ -305,6 +305,19 @@
     m.show=function(html){$(".modal-content",m).innerHTML=html;$(".modal-panel",m).scrollTop=0;m._ret=document.activeElement;m.classList.add("open");document.body.classList.add("modal-lock");setTimeout(function(){$(".modal-close",m).focus()},50)};
     return m;
   }
+  // Case-study screenshots: a custom gallery (desktop pages + app screens) or the default desktop + mobile pair
+  function galleryHTML(p){
+    if(!p.img) return "";
+    var browser=function(f,cap){return '<figure><div class="v-browser static"><div class="bar"><i></i><i></i><i></i><span>'+p.urlLabel+'</span></div><img src="'+U("assets/work/"+f+".webp")+'" alt="'+p.title+' — '+cap+'" width="1440" height="900" loading="lazy"></div><figcaption>'+cap+'</figcaption></figure>'};
+    var phone=function(f,cap){return '<figure><div class="v-phone2 static"><img src="'+U("assets/work/"+f+".webp")+'" alt="'+p.title+' — '+cap+'" loading="lazy"></div><figcaption>'+cap+'</figcaption></figure>'};
+    var g=p.gallery;
+    if(!g) return '<div class="cs-gallery">'+browser(p.img+"-d","Desktop · "+p.urlLabel)+phone(p.img+"-m","Mobile")+'</div><p class="cs-note">Screenshots of the live site, November 2026.</p>';
+    var html='';
+    if(g.apps&&g.apps.length) html+='<h4 class="g-title"><b>05</b>The apps</h4><div class="g-apps">'+g.apps.map(function(x){return phone(x[0],x[1])}).join("")+'</div>';
+    if(g.pages&&g.pages.length) html+='<h4 class="g-title"><b>06</b>The website</h4><div class="g-pages">'+g.pages.map(function(x){return browser(x[0],x[1])}).join("")+'</div>';
+    return html+(g.note?'<p class="cs-note">'+g.note+'</p>':'');
+  }
+
   function openCase(id){
     if(!modal) modal = ensureModal();
     var ps=BF.projects, i=ps.findIndex(function(p){return p.id===id}), p=ps[i], nx=ps[(i+1)%ps.length];
@@ -312,9 +325,7 @@
     modal.show('<div class="cs-hero">'+vis(p.vis,p.theme,p)+'</div><div class="cs-body"><div class="cs-top"><div><span class="eyebrow">'+p.cat+' · '+p.year+'</span><h2 class="h2" style="margin-top:18px">'+p.title+'</h2><p class="lead" style="margin-top:16px">'+p.sub+'</p></div><dl class="cs-info"><div><dt>Services</dt><dd>'+p.services+'</dd></div><div><dt>Sector</dt><dd>'+p.sector+'</dd></div><div><dt>Year</dt><dd>'+p.year+'</dd></div><div><dt>Live</dt><dd>'+(p.url?'<a class="cs-url" href="'+p.url+'" target="_blank" rel="noopener">'+p.urlLabel+' ↗</a>':"bfoundr, Welivitta")+'</dd></div></dl></div>'+
       sec("01","Challenge",p.challenge)+sec("02","Concept",p.concept)+sec("03","Execution",p.execution)+sec("04","Outcome",p.outcome)+
       '<div class="cs-metrics">'+p.metrics.map(function(m){return '<div><b>'+m[0]+'</b><span>'+m[1]+'</span></div>'}).join("")+'</div>'+
-      (p.img ? '<div class="cs-gallery"><figure><div class="v-browser static"><div class="bar"><i></i><i></i><i></i><span>'+p.urlLabel+'</span></div><img src="'+U("assets/work/"+p.img+"-d.webp")+'" alt="'+p.title+' website on desktop" width="1440" height="900" loading="lazy"></div><figcaption>Desktop · '+p.urlLabel+'</figcaption></figure>'+
-        '<figure><div class="v-phone2 static"><img src="'+U("assets/work/"+p.img+"-m.webp")+'" alt="'+p.title+' website on mobile" width="600" height="1298" loading="lazy"></div><figcaption>Mobile</figcaption></figure></div>'+
-        '<p class="cs-note">Screenshots of the live site, November 2026.</p>' : '')+
+      galleryHTML(p)+
       '<div class="cs-nav"><span class="hero-actions"><a class="btn" href="'+U("contact/")+'">Start a similar project '+ARR+'</a>'+(p.url?'<a class="btn ghost" href="'+p.url+'" target="_blank" rel="noopener">Visit '+p.urlLabel+' ↗</a>':'')+'</span><button class="btn ghost" data-next="'+nx.id+'">Next: '+nx.title+' '+ARR+'</button></div></div>');
     $("[data-next]",modal).addEventListener("click",function(){openCase(this.dataset.next)});
   }

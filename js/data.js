@@ -59,6 +59,11 @@ BF.projects = [
     metrics:[["0%","Platform commission"],["100%","Of the reward kept by the courier"],["2","App stores — iOS & Android"]] },
 
   { id:"onecard", title:"OneCard UK", cat:"Digital Product", year:"2026", vis:"shot", img:"onecard", theme:"black",
+    gallery:{
+      apps:[["onecard-app-1","Customer app · Home"],["onecard-app-2","Customer app · Membership card"],["onecard-app-3","Customer app · Rewards"],["onecard-app-4","Shop app · Today dashboard"],["onecard-app-5","Shop app · Award points"]],
+      pages:[["onecard-d","Home"],["onecard-shops-d","For shops"],["onecard-pos-d","POS integration guide"]],
+      note:"App screens show demonstration data (Dev Coffee House, customer “Emma Wilson”). No real customer data is shown."
+    },
     url:"https://onecarduk.shop", urlLabel:"onecarduk.shop",
     sub:"One loyalty card for every independent shop on the UK high street.",
     services:"Product Design, Customer & Shop Apps, POS API, Website", sector:"Retail & Loyalty · United Kingdom",
