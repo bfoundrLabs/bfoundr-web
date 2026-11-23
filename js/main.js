@@ -202,46 +202,22 @@
     });
   }
 
-  /* ---------- hero ---------- */
+  /* ---------- hero: sun rises as you scroll ---------- */
   function heroFx(){
-    var hero=$(".hero"); if(!hero) return;
-    // rotating "We build ___"
-    var rot=$(".rot",hero);
-    if(rot){
-      var words=$$("b",rot), i=0;
-      var fit=function(){rot.style.width=words[i].offsetWidth+"px"};
-      fit(); window.addEventListener("resize",fit);
-      if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
-      if(!reduce) setInterval(function(){
-        var cur=words[i]; cur.classList.remove("on"); cur.classList.add("out");
-        setTimeout(function(){cur.classList.remove("out")},800);
-        i=(i+1)%words.length; words[i].classList.add("on"); fit();
-      },2400);
+    var band=$(".hero-band"), sun=$(".hero-sun"); if(!band||!sun||reduce) return;
+    var cur=0, run=false;
+    function target(){
+      var r=band.getBoundingClientRect(), h=innerHeight;
+      // 0 when the band top is at the bottom of the screen, 1 when the band is centred
+      return Math.min(1,Math.max(0,(h-r.top)/(h*.5+r.height*.5)));
     }
-    // Colombo clock
-    var t=$("[data-lktime]",hero);
-    if(t){var tk=function(){try{t.textContent=new Intl.DateTimeFormat("en-GB",{hour:"2-digit",minute:"2-digit",timeZone:"Asia/Colombo"}).format(new Date())}catch(e){}};tk();setInterval(tk,15000)}
-    if(reduce) return;
-    // mouse glow, stripe parallax + scroll split
-    var glow=$(".hero-glow",hero), tilt=$(".hero-sun .tilt",hero), bars=$$(".hero-sun .hb",hero), copy=$(".hero-copy",hero), word=$(".hero-word",hero);
-    var k=[-9,6,-13,8,-5], dir=[-1,1,-1,1,-1];
-    var mx=.7,my=.45,cx=.7,cy=.45,sy=0,vis=true;
-    hero.addEventListener("mousemove",function(e){var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height});
-    hero.addEventListener("mouseleave",function(){mx=.7;my=.45});
-    window.addEventListener("scroll",function(){sy=window.scrollY},{passive:true});
-    if("IntersectionObserver" in window) new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(hero);
-    (function loop(){
-      if(vis){
-        cx+=(mx-cx)*.07; cy+=(my-cy)*.07;
-        var h=hero.offsetHeight||1, p=Math.min(1,sy/h), dx=cx-.5, dy=cy-.5;
-        glow.style.transform="translate("+(cx*hero.offsetWidth)+"px,"+(cy*h)+"px)";
-        if(tilt) tilt.setAttribute("transform","rotate("+(dx*8+p*-12)+" 50 50)");
-        bars.forEach(function(b,n){b.setAttribute("transform","translate("+(dx*k[n]+dir[n]*p*70)+" "+(dy*k[n]*.25)+")")});
-        if(copy){copy.style.transform="translateY("+(p*-60)+"px)";copy.style.opacity=String(1-p*1.1)}
-        if(word) word.style.transform="translateY("+(p*-80)+"px)";
-      }
-      requestAnimationFrame(loop);
-    })();
+    function loop(){
+      var t=target(); cur+=(t-cur)*.08;
+      sun.style.transform="translate(-50%,"+(62-cur*38)+"%)";
+      if(Math.abs(t-cur)>.001) requestAnimationFrame(loop); else run=false;
+    }
+    function kick(){ if(!run){run=true;requestAnimationFrame(loop)} }
+    window.addEventListener("scroll",kick,{passive:true}); window.addEventListener("resize",kick); kick();
   }
 
   /* ---------- home ---------- */
