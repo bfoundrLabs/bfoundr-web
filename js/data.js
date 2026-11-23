@@ -48,7 +48,7 @@ BF.services = [
 ];
 
 BF.projects = [
-  { id:"parcelbuddy", title:"ParcelBuddy", cat:"Mobile App", year:"2026", vis:"shot", img:"parcelbuddy", theme:"orange", appSmall:"Your delivery", appBig:"Colombo → Kandy",
+  { id:"parcelbuddy", title:"ParcelBuddy", cat:"Mobile App", year:"2026", vis:"shot", img:"parcelbuddy", theme:"orange", mCap:"Mobile app · Home", shotNote:"Website screenshot of parcelbuddy.lk and the home screen of the ParcelBuddy mobile app, November 2026.", appSmall:"Your delivery", appBig:"Colombo → Kandy",
     url:"https://parcelbuddy.lk", urlLabel:"parcelbuddy.lk",
     sub:"Peer-to-peer parcel delivery across Sri Lanka — a web platform plus iOS and Android apps.",
     services:"Product Design, Web Platform, iOS & Android Apps", sector:"Logistics · Sri Lanka",

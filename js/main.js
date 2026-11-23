@@ -72,7 +72,7 @@
         var dImg = U("assets/work/"+o.img+"-d.webp"), mImg = U("assets/work/"+o.img+"-m.webp");
         inner = '<div class="v-shot"><div class="v-browser"><div class="bar"><i></i><i></i><i></i><span>'+(o.urlLabel||"")+'</span></div>'+
           '<img src="'+dImg+'" alt="'+o.title+' website on desktop" width="1440" height="900" loading="lazy" decoding="async"></div>'+
-          '<div class="v-phone2"><img src="'+mImg+'" alt="'+o.title+' website on mobile" width="600" height="1298" loading="lazy" decoding="async"></div></div>';
+          '<div class="v-phone2"><img src="'+mImg+'" alt="'+o.title+(o.mCap?' mobile app':' website on mobile')+'" width="600" height="1298" loading="lazy" decoding="async"></div></div>';
         return '<div class="vis vis-shot t-'+theme+'">'+inner+'</div>';
       case "art":
         inner = '<div class="art-vis"><div class="sun"></div><div class="big">'+(o.art||"b")+'</div></div>';
@@ -311,7 +311,7 @@
     var browser=function(f,cap){return '<figure><div class="v-browser static"><div class="bar"><i></i><i></i><i></i><span>'+p.urlLabel+'</span></div><img src="'+U("assets/work/"+f+".webp")+'" alt="'+p.title+' — '+cap+'" width="1440" height="900" loading="lazy"></div><figcaption>'+cap+'</figcaption></figure>'};
     var phone=function(f,cap){return '<figure><div class="v-phone2 static"><img src="'+U("assets/work/"+f+".webp")+'" alt="'+p.title+' — '+cap+'" loading="lazy"></div><figcaption>'+cap+'</figcaption></figure>'};
     var g=p.gallery;
-    if(!g) return '<div class="cs-gallery">'+browser(p.img+"-d","Desktop · "+p.urlLabel)+phone(p.img+"-m","Mobile")+'</div><p class="cs-note">Screenshots of the live site, November 2026.</p>';
+    if(!g) return '<div class="cs-gallery">'+browser(p.img+"-d","Desktop · "+p.urlLabel)+phone(p.img+"-m",p.mCap||"Mobile")+'</div><p class="cs-note">'+(p.shotNote||"Screenshots of the live site, November 2026.")+'</p>';
     var html='';
     if(g.apps&&g.apps.length) html+='<h4 class="g-title"><b>05</b>The apps</h4><div class="g-apps">'+g.apps.map(function(x){return phone(x[0],x[1])}).join("")+'</div>';
     if(g.pages&&g.pages.length) html+='<h4 class="g-title"><b>06</b>The website</h4><div class="g-pages">'+g.pages.map(function(x){return browser(x[0],x[1])}).join("")+'</div>';
