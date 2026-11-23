@@ -202,27 +202,15 @@
     });
   }
 
-  /* ---------- hero: sun rises as you scroll ---------- */
-  function heroFx(){
-    var band=$(".hero-band"), sun=$(".hero-sun"); if(!band||!sun||reduce) return;
-    var cur=0, run=false;
-    function target(){
-      var r=band.getBoundingClientRect(), h=innerHeight;
-      // 0 when the band top is at the bottom of the screen, 1 when the band is centred
-      return Math.min(1,Math.max(0,(h-r.top)/(h*.5+r.height*.5)));
-    }
-    function loop(){
-      var t=target(); cur+=(t-cur)*.08;
-      sun.style.transform="translate(-50%,"+(62-cur*38)+"%)";
-      if(Math.abs(t-cur)>.001) requestAnimationFrame(loop); else run=false;
-    }
-    function kick(){ if(!run){run=true;requestAnimationFrame(loop)} }
-    window.addEventListener("scroll",kick,{passive:true}); window.addEventListener("resize",kick); kick();
-  }
-
   /* ---------- home ---------- */
   function home(){
-    heroFx();
+    var orb = $(".hero-orb .mark");
+    if(orb && !reduce){
+      var tx=0,ty=0,cx=0,cy=0,sy=0;
+      document.addEventListener("mousemove",function(e){tx=(e.clientX/innerWidth-.5)*30;ty=(e.clientY/innerHeight-.5)*30});
+      window.addEventListener("scroll",function(){sy=window.scrollY},{passive:true});
+      (function loop(){cx+=(tx-cx)*.06;cy+=(ty-cy)*.06;orb.style.transform="translate("+cx+"px,"+(cy+sy*.18)+"px) rotate("+(sy*.02)+"deg)";requestAnimationFrame(loop)})();
+    }
     // journey progress
     var jr = $(".journey-wrap");
     if(jr){
