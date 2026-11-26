@@ -83,15 +83,16 @@ BF.projects = [
     outcome:"Spicylon is live at spicylon.com, presenting ISO 22000, GMP and HACCP-certified Ceylon spices to customers worldwide.",
     metrics:[["Worldwide","Delivery"],["3","Food-safety certifications shown"],["2","Countries of operation"]] },
 
-  { id:"kani", title:"kani.lk", cat:"Website", year:"2026", vis:"shot", img:"kani", theme:"black", hd:"Find. Invest. <em>Own.</em>",
-    url:"https://kani.lk", urlLabel:"kani.lk",
-    sub:"A bilingual land marketplace for Sri Lanka’s Northern and Eastern provinces.",
-    services:"Marketplace Platform, Tamil & English UX, Listings", sector:"Real Estate · Sri Lanka",
-    challenge:"Buying land in the North and East often depends on word of mouth and middlemen. Buyers — including Sri Lankans abroad — struggle to find trustworthy listings and reach owners directly.",
-    concept:"“Find land you can trust in the North and East.” A focused, Tamil-first marketplace where every listing connects buyers straight to the owner.",
-    execution:"A listings platform with search by district, property type, price, area and sale or rent; favourites; a simple “list your land” flow; WhatsApp contact buttons; and full Tamil and English versions.",
-    outcome:"kani.lk is live, covering six districts — Jaffna, Vavuniya, Mannar, Mullaitivu, Trincomalee and Batticaloa — with direct owner contact on every listing.",
-    metrics:[["6","Districts covered"],["9","Property types"],["2","Languages — Tamil & English"]] }
+  { id:"optimrental", title:"Optimrental", cat:"Website", year:"2026", vis:"shot", img:"optimrental", theme:"black", hd:"Swiss <em>premium</em> service.",
+    shotNote:"Screenshots of optimrental.ch (English version), November 2026.",
+    url:"https://optimrental.ch", urlLabel:"optimrental.ch",
+    sub:"Premium car rental and shuttle services across Switzerland — with online booking in German and English.",
+    services:"Website Design & Development, Fleet Showcase, Online Booking", sector:"Mobility & Rental · Switzerland",
+    challenge:"Renting a vehicle or booking a transfer in Switzerland should feel as precise as the country itself — but small rental firms often rely on phone calls and email, with no clear view of the fleet, prices or availability.",
+    concept:"“Experience precision and luxury.” A bold, premium website that puts the fleet front and centre and turns browsing into a booking in seconds.",
+    execution:"A bilingual German and English site with three service lines — standard rental, airport shuttle and premium chauffeur — a complete fleet showcase with photo galleries and full specifications (seats, transmission, fuel, year, winter readiness), and a booking flow that calculates the total as you choose a vehicle and duration.",
+    outcome:"Optimrental is live at optimrental.ch, serving Zürich, Basel, Geneva, Bern, Lugano and St. Moritz, with eight vehicles bookable online — from compact cars to a VIP shuttle.",
+    metrics:[["3","Services — rental, shuttle & chauffeur"],["8","Vehicles bookable online"],["6","Swiss cities served"],["2","Languages — German & English"]] }
 ];
 
 BF.industries = [
