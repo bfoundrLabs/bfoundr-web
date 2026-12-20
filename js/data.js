@@ -73,6 +73,17 @@ BF.projects = [
     outcome:"A complete loyalty platform for local shops in the UK and Sri Lanka: SMS sign-in with a mobile number and a one-time code, three ways for a till to join, and a full handbook and API reference for till suppliers.",
     metrics:[["1","Card for every onecard. shop"],["110","Documented API operations"],["2","Countries: UK & Sri Lanka"],["Free","For customers, always"]] },
 
+  { id:"yarlcreators", title:"Yarl Creators", cat:"Website", year:"2026", vis:"shot", img:"yarlcreators", theme:"grey", hd:"Brands made <em>unforgettable</em>.",
+    mCap:"Mobile · Home", shotNote:"Screenshots of yarlcreators.com, December 2026.",
+    url:"https://yarlcreators.com", urlLabel:"yarlcreators.com",
+    sub:"Website, admin dashboard and AI assistant for a digital media production studio in Jaffna.",
+    services:"Website Design & Development, Admin Dashboard, AI Chat Assistant", sector:"Media Production · Jaffna, Sri Lanka",
+    challenge:"Yarl Creators makes brand films, commercials, reels and social campaigns for businesses in Jaffna and abroad. Their work is visual and cinematic, but they had no website that showed it, and enquiries, posts and team updates had nowhere to live.",
+    concept:"\u201cWe make brands unforgettable.\u201d A warm, cinematic site in wine red and champagne gold, with a studio-photo hero where the giant headline sits behind the camera, so the studio feels like a production set from the first scroll.",
+    execution:"A PHP and MySQL website with pages for the studio, five service lines, insights and contact, plus a private admin dashboard. The team manages enquiries (status, email replies and CSV export), writes posts in a rich editor with images and video embeds, chooses which posts reach the home page, and edits and reorders the team. A built-in AI assistant, Yazhi AI, answers visitors' questions about services and helps them plan a project.",
+    outcome:"Yarl Creators is live at yarlcreators.com and yarlcreators.lk, with every enquiry, post and team change handled from their own dashboard.",
+    metrics:[["5","Service lines presented"],["1","Dashboard for enquiries, posts & team"],["24/7","AI assistant for visitors"],["2","Domains: .com & .lk"]] },
+
   { id:"spicylon", title:"Spicylon", cat:"E-commerce", year:"2026", vis:"shot", img:"spicylon", theme:"grey", hd:"Real spice. <em>Remarkable</em> flavour.",
     url:"https://spicylon.com", urlLabel:"spicylon.com",
     sub:"A global online store taking authentic Ceylon spices from Sri Lanka to the UAE and Arab markets, Switzerland and the UK.",
