@@ -18,6 +18,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=ROOT, **kwargs)
 
+    def end_headers(self):
+        # always re-check files, so a refresh shows the latest edits
+        self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def send_error(self, code, message=None, explain=None):
         page = os.path.join(ROOT, "404.html")
         if code == 404 and os.path.exists(page):

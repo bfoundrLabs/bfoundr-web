@@ -1,5 +1,5 @@
 /* =========================================================
-   bfoundr — cookie consent
+   bfoundr: cookie consent
    Nothing that sets cookies loads until the visitor says yes.
    ---------------------------------------------------------
    Paste your IDs below. Leave an ID empty ("") to switch that tool off.
@@ -8,10 +8,10 @@
   "use strict";
 
   var CONFIG = {
-    GTM_ID:       "GTM-M8JWQ5KC", // Google Tag Manager — for extra tags (e.g. Meta). Do NOT add a GA4 tag in GTM: GA4 runs directly below
+    GTM_ID:       "GTM-M8JWQ5KC", // Google Tag Manager, for extra tags (e.g. Meta). Do NOT add a GA4 tag in GTM: GA4 runs directly below
     GA4_ID:       "G-Z42194E3WN", // Google Analytics 4 ("befoundr web" stream)
-    CLARITY_ID:   "",   // Microsoft Clarity  — e.g. "abcd1234ef"           (Analytics)
-    META_PIXEL_ID:"",   // Meta (Facebook/Instagram) Pixel — e.g. "1234567890" (Marketing)
+    CLARITY_ID:   "",   // Microsoft Clarity, e.g. "abcd1234ef"           (Analytics)
+    META_PIXEL_ID:"",   // Meta (Facebook/Instagram) Pixel, e.g. "1234567890" (Marketing)
     VERSION: 1,         // bump to ask everyone again (e.g. after adding a new tool)
     DAYS: 180           // how long a choice is remembered
   };
@@ -163,7 +163,7 @@
             '<button type="button" class="cc-x" data-cc="close" aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
           '<p class="cc-intro">Choose which cookies bfoundr.com may use. You can change this any time from “Cookie settings” at the bottom of every page.</p>' +
           row("cc-nec","Strictly necessary","Remembers your cookie choice and keeps the site working. Always on.",true,true) +
-          row("cc-ana","Analytics","Helps us understand visits — which pages are read, where visitors come from — so we can improve the site."+toolsLine("analytics"),false,c.analytics) +
+          row("cc-ana","Analytics","Helps us understand visits (which pages are read and where visitors come from) so we can improve the site."+toolsLine("analytics"),false,c.analytics) +
           row("cc-mkt","Marketing","Lets us measure our ads on Facebook and Instagram and show bfoundr to people who visited."+toolsLine("marketing"),false,c.marketing) +
           '<div class="cc-actions">' +
             '<button type="button" class="cc-btn cc-accept" data-cc="save">Save choices</button>' +
