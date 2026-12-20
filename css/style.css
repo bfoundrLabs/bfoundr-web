@@ -951,15 +951,15 @@ html.pt-in::after{content:none}
 /* ---------- trusted clients: scrolling logo band ---------- */
 .tc{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}
 .tc-label{text-align:center;font-size:12px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin:0 var(--pad) clamp(18px,2.4vw,28px)}
-.tc-track{display:flex;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tc-track{display:flex;overflow:hidden;padding:6px 0;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .tc-row{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex:none;gap:clamp(48px,6vw,96px);padding-right:clamp(48px,6vw,96px);animation:tcRun 32s linear infinite}
 .tc-track:hover .tc-row{animation-play-state:paused}
 @keyframes tcRun{to{transform:translateX(-100%)}}
-.tc-row a{display:flex;align-items:center;gap:12px;height:56px;color:#9a9a9a;text-decoration:none;transition:color .3s,opacity .3s;opacity:.85}
+.tc-row a{display:flex;align-items:center;gap:12px;height:72px;color:#9a9a9a;text-decoration:none;transition:color .3s,opacity .3s;opacity:.85}
 .tc-row img{display:block;height:100%;width:auto;filter:brightness(0) opacity(.42);transition:filter .3s}
 .tc-row a:hover{color:var(--ink);opacity:1}
 .tc-row a:hover img{filter:brightness(0) opacity(.85)}
 .tc-row span{font-size:clamp(20px,1.9vw,26px);font-weight:600;letter-spacing:-.035em;white-space:nowrap}
 .tc-pb img{height:40px}.tc-yc img{height:30px}.tc-oc img{height:30px}.tc-sp img{height:54px}.tc-or img{height:66px}
-@media(max-width:700px){.tc-row a{height:44px}.tc-pb img{height:32px}.tc-yc img{height:24px}.tc-oc img{height:24px}.tc-sp img{height:44px}.tc-or img{height:54px}.tc-row{animation-duration:24s}}
+@media(max-width:700px){.tc-row a{height:60px}.tc-pb img{height:32px}.tc-yc img{height:24px}.tc-oc img{height:24px}.tc-sp img{height:44px}.tc-or img{height:54px}.tc-row{animation-duration:24s}}
 @media (prefers-reduced-motion: reduce){.tc-row{animation:none}.tc-row[aria-hidden]{display:none}.tc-track{justify-content:center;flex-wrap:wrap;-webkit-mask:none;mask:none}.tc-row{flex-wrap:wrap;justify-content:center;padding:0}}
