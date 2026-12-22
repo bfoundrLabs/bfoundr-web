@@ -13,8 +13,8 @@ SOCIAL = ["https://www.facebook.com/share/19khcAoMS4/", "https://www.instagram.c
           "https://www.linkedin.com/company/bfoundrlabs/"]
 
 PAGES = {
-    "": dict(title="bfoundr | Website, App & Brand Design Company in Sri Lanka",
-             desc="Creative and digital technology company in Colombo, Sri Lanka. We design brands and build websites, mobile apps and software for founders worldwide.",
+    "": dict(title="Turn Your Idea Into a Business | Apps, Websites & Brands | bfoundr",
+             desc="Have a business idea? bfoundr builds it into a real business: the brand, the app or website, and the launch. From Colombo, Sri Lanka to the world.",
              name="Home", prio="1.0"),
     "services/": dict(title="Services: Websites, Mobile Apps, Branding & Marketing | bfoundr",
                       desc="Brand identity, website design, iOS and Android apps, digital marketing, custom software, content and growth strategy from bfoundr in Colombo, Sri Lanka.",
@@ -25,8 +25,8 @@ PAGES = {
     "about/": dict(title="About bfoundr | Creative & Digital Technology Company, Colombo",
                    desc="The story of bfoundr, a creative and digital technology company founded in 2026 in Welivitta, Colombo, Sri Lanka, building brands and digital products beyond borders.",
                    name="About", prio="0.8"),
-    "contact/": dict(title="Contact bfoundr | Start a Project in Colombo, Sri Lanka",
-                     desc="Start a project with bfoundr. Call or WhatsApp +94 70 455 1111, email hello@bfoundr.com or send an enquiry. Welivitta, Colombo, Sri Lanka.",
+    "contact/": dict(title="Share Your Idea | Contact bfoundr in Colombo, Sri Lanka",
+                     desc="Have an idea? Share it with bfoundr. Call or WhatsApp +94 70 455 1111, email hello@bfoundr.com or send it through our form. Welivitta, Colombo, Sri Lanka.",
                      name="Contact", prio="0.8"),
     "privacy/": dict(name="Privacy Policy", prio="0.3"),
     "terms/": dict(name="Terms of Use", prio="0.3"),

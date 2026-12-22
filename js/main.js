@@ -88,7 +88,7 @@
     var mlinks = NAV.map(function(n,i){return '<li><a href="'+U(n[0])+'"><small>0'+(i+1)+'</small>'+n[1]+'</a></li>'}).join("");
     $$("header.hdr,div.menu").forEach(function(x){x.remove()}); // swap the pre-rendered copy for the live one
     var h = document.createElement("header"); h.className="hdr";
-    h.innerHTML = '<div class="wrap hdr-in"><a href="'+U("")+'" class="brand" aria-label="bfoundr home"><img src="'+U("assets/logo.webp")+'" alt="bfoundr" width="2000" height="667"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="'+U("contact/")+'" class="btn cta">Start a project</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
+    h.innerHTML = '<div class="wrap hdr-in"><a href="'+U("")+'" class="brand" aria-label="bfoundr home"><img src="'+U("assets/logo.webp")+'" alt="bfoundr" width="2000" height="667"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="'+U("contact/")+'" class="btn cta">Share your idea</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
     document.body.prepend(h);
     var m = document.createElement("div"); m.className="menu"; m.setAttribute("aria-hidden","true");
     m.innerHTML = '<ul>'+mlinks+'</ul><div class="menu-foot"><div class="mf-row"><a href="tel:+94704551111">+94 70 455 1111</a><span>'+LOCATION+'</span><a href="https://bfoundr.com">bfoundr.com</a></div>'+socials()+'</div>';
