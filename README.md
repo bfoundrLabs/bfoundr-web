@@ -29,3 +29,8 @@ Then open http://localhost:5173.
 > Insights articles in `js/data.js` are drafts — review before launch. Forms are sent via Web3Forms.
 
 +94 70 455 1111 · bfoundr.com · Welivitta, Colombo, Sri Lanka
+
+## SEO
+- `python3 tools/seo.py` writes titles, descriptions, canonical, Open Graph/Twitter tags and schema.org data into every page (between `<!-- seo -->` markers), plus `sitemap.xml`, `robots.txt` and `site.webmanifest`. Edit the `PAGES` dict to change titles/descriptions.
+- `node tools/prerender.mjs 5191` (with `python3 serve.py 5191` running) bakes the JavaScript-built header, footer, services and work cards into the HTML so search engines can read them. Re-run after editing `js/data.js` or the nav/footer.
+- Social share image: `assets/og.png` (1200×630).

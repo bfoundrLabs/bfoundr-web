@@ -86,6 +86,7 @@
   function header(){
     var links = NAV.map(function(n){return '<a href="'+U(n[0])+'"'+(n[2]===page?' class="active" aria-current="page"':'')+'>'+n[1]+'</a>'}).join("");
     var mlinks = NAV.map(function(n,i){return '<li><a href="'+U(n[0])+'"><small>0'+(i+1)+'</small>'+n[1]+'</a></li>'}).join("");
+    $$("header.hdr,div.menu").forEach(function(x){x.remove()}); // swap the pre-rendered copy for the live one
     var h = document.createElement("header"); h.className="hdr";
     h.innerHTML = '<div class="wrap hdr-in"><a href="'+U("")+'" class="brand" aria-label="bfoundr home"><img src="'+U("assets/logo.webp")+'" alt="bfoundr" width="2000" height="667"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="'+U("contact/")+'" class="btn cta">Start a project</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
     document.body.prepend(h);
@@ -100,6 +101,7 @@
     document.addEventListener("keydown",function(e){if(e.key==="Escape"&&document.body.classList.contains("menu-open")) b.click()});
   }
   function footer(){
+    $$("footer.ftr").forEach(function(x){x.remove()});
     var f = document.createElement("footer"); f.className="ftr";
     f.innerHTML = '<div class="wrap"><div class="ftr-top"><div><img class="logo" src="'+U("assets/logo.webp")+'" alt="bfoundr" width="2000" height="667"><div class="tagl">Be a Founder.<br>Build Beyond Borders.</div><p class="sm">A creative and digital technology company turning ideas into impact, from Welivitta, Colombo to the world.</p>'+socials()+'</div>'+
       '<div><h5>Explore</h5><ul>'+NAV.map(function(n){return '<li><a href="'+U(n[0])+'">'+n[1]+'</a></li>'}).join("")+'</ul></div>'+
