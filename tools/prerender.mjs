@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const PORT = process.argv[2] || "5191";
-const PAGES = ["", "about/", "services/", "work/", "contact/", "privacy/", "terms/", "cookies/"];
+const PAGES = ["", "about/", "services/", "work/", "contact/", "privacy/", "terms/", "cookies/", "gitsetgo/"];
 // containers that main.js fills with innerHTML
 const FILL = ["[data-home-services]", '[data-work="home"]', '[data-work="all"]', ".filters", "[data-svc-cards]", ".svc-side ol", "[data-services]"];
 

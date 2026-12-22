@@ -32,18 +32,28 @@
   function active(cat){ return TOOLS.filter(function(t){ return CONFIG[t.key] && (!cat || t.cat===cat); }); }
 
   /* ---------- read / write the consent cookie ---------- */
-  function read(){
+  // The choice is kept in a first-party cookie and, as a backup, in localStorage
+  // (some browsers and in-app webviews drop script cookies; file:// pages can't set them at all).
+  function parse(raw){
     try{
-      var m = document.cookie.match(/(?:^|;\s*)bf_consent=([^;]*)/);
-      if(!m) return null;
-      var c = JSON.parse(decodeURIComponent(m[1]));
-      return c && c.v === CONFIG.VERSION ? c : null;
+      var c = JSON.parse(raw);
+      if(!c || c.v !== CONFIG.VERSION) return null;
+      if(c.ts && Date.now() - Date.parse(c.ts) > CONFIG.DAYS*86400000) return null;
+      return c;
     }catch(e){ return null; }
+  }
+  function read(){
+    var m = document.cookie.match(/(?:^|;\s*)bf_consent=([^;]*)/), c = null;
+    if(m){ try{ c = parse(decodeURIComponent(m[1])); }catch(e){} }
+    if(!c){ try{ c = parse(localStorage.getItem(COOKIE)); }catch(e){} }
+    return c;
   }
   function write(c){
     c.v = CONFIG.VERSION; c.ts = new Date().toISOString();
     var secure = location.protocol === "https:" ? "; Secure" : "";
-    document.cookie = COOKIE + "=" + encodeURIComponent(JSON.stringify(c)) + "; Max-Age=" + (CONFIG.DAYS*86400) + "; Path=/; SameSite=Lax" + secure;
+    var raw = JSON.stringify(c);
+    document.cookie = COOKIE + "=" + encodeURIComponent(raw) + "; Max-Age=" + (CONFIG.DAYS*86400) + "; Path=/; SameSite=Lax" + secure;
+    try{ localStorage.setItem(COOKIE, raw); }catch(e){}
   }
   function wipe(prefixes){
     var host = location.hostname, parts = host.split("."), domains = [host, "." + host];
