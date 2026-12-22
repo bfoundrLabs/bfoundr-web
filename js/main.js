@@ -82,7 +82,7 @@
   BF.vis = vis;
 
   /* ---------- header / footer ---------- */
-  var NAV = [["","Home","home"],["about/","About","about"],["services/","Services","services"],["work/","Work","work"],["gitsetgo/","GitSetGo<em class=\"gsg-27\">’27</em>","gitsetgo"],["contact/","Contact","contact"]];
+  var NAV = [["","Home","home"],["about/","About","about"],["services/","Services","services"],["work/","Work","work"],["gitsetgo/","<span class=\"gsg-name\">GitSetGo!<em class=\"gsg-27\">’27</em></span>","gitsetgo"],["contact/","Contact","contact"]];
   function header(){
     var links = NAV.map(function(n){return '<a href="'+U(n[0])+'"'+(n[2]===page?' class="active" aria-current="page"':'')+'>'+n[1]+'</a>'}).join("");
     var mlinks = NAV.map(function(n,i){return '<li><a href="'+U(n[0])+'"><small>0'+(i+1)+'</small>'+n[1]+'</a></li>'}).join("");

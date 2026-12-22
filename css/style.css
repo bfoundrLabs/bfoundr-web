@@ -988,7 +988,8 @@ html.pt-in::after{content:none}
 
 
 /* ---------- GitSetGo page (/gitsetgo/): simple black + bfoundr orange ---------- */
-.gsg-27{font-style:normal;color:#FF6500;margin-left:1px}
+.gsg-name{white-space:nowrap}
+.gsg-27{font-style:normal;color:#FF6500}
 body[data-page="gitsetgo"]{--orange:#FF6500;--red:#FF6500;background:#080808}
 body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .sx{--r:#FF6500;--bg:#080808;--bg2:#0F0F10;--ln:rgba(255,255,255,.1);--mu:#9A9A9F;background:var(--bg);color:#fff;overflow:clip;font-family:"Archivo","Inter Tight",Helvetica,Arial,sans-serif}
