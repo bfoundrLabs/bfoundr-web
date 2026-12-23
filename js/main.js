@@ -83,9 +83,10 @@
 
   /* ---------- header / footer ---------- */
   var NAV = [["","Home","home"],["about/","About","about"],["services/","Services","services"],["work/","Work","work"],["https://gitsetgo.bfoundr.com/","<span class=\"gsg-name\">GitSetGo!<em class=\"gsg-27\">’27</em></span>","gitsetgo"],["contact/","Contact","contact"]];
+  function ext(n){ return /^https:/.test(n[0]) ? ' target="_blank" rel="noopener"' : ""; } // GitSetGo is its own site: open it in a new tab
   function header(){
-    var links = NAV.map(function(n){return '<a href="'+U(n[0])+'"'+(n[2]===page?' class="active" aria-current="page"':'')+'>'+n[1]+'</a>'}).join("");
-    var mlinks = NAV.map(function(n,i){return '<li><a href="'+U(n[0])+'"><small>0'+(i+1)+'</small>'+n[1]+'</a></li>'}).join("");
+    var links = NAV.map(function(n){return '<a href="'+U(n[0])+'"'+ext(n)+(n[2]===page?' class="active" aria-current="page"':'')+'>'+n[1]+'</a>'}).join("");
+    var mlinks = NAV.map(function(n,i){return '<li><a href="'+U(n[0])+'"'+ext(n)+'><small>0'+(i+1)+'</small>'+n[1]+'</a></li>'}).join("");
     $$("header.hdr,div.menu").forEach(function(x){x.remove()}); // swap the pre-rendered copy for the live one
     var h = document.createElement("header"); h.className="hdr";
     h.innerHTML = '<div class="wrap hdr-in"><a href="'+U("")+'" class="brand" aria-label="bfoundr home"><img src="'+U("assets/logo.webp")+'" alt="bfoundr" width="2000" height="667"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="'+U("contact/")+'" class="btn cta">Share your idea</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
@@ -104,7 +105,7 @@
     $$("footer.ftr").forEach(function(x){x.remove()});
     var f = document.createElement("footer"); f.className="ftr";
     f.innerHTML = '<div class="wrap"><div class="ftr-top"><div><img class="logo" src="'+U("assets/logo.webp")+'" alt="bfoundr" width="2000" height="667"><div class="tagl">Be a Founder.<br>Build Beyond Borders.</div><p class="sm">A creative and digital technology company turning ideas into impact, from Welivitta, Colombo to the world.</p>'+socials()+'</div>'+
-      '<div><h5>Explore</h5><ul>'+NAV.map(function(n){return '<li><a href="'+U(n[0])+'">'+n[1]+'</a></li>'}).join("")+'</ul></div>'+
+      '<div><h5>Explore</h5><ul>'+NAV.map(function(n){return '<li><a href="'+U(n[0])+'"'+ext(n)+'>'+n[1]+'</a></li>'}).join("")+'</ul></div>'+
       '<div><h5>Services</h5><ul>'+(BF.services||[]).map(function(s){return '<li><a href="'+U("services/")+'#'+s.id+'">'+s.title.split(" & ")[0].replace(" Development","").replace(" Solutions","")+'</a></li>'}).join("")+'</ul></div>'+
       '<div><h5>Say hello</h5><ul><li><a href="tel:+94704551111">+94 70 455 1111</a></li><li><a href="mailto:hello@bfoundr.com">hello@bfoundr.com</a></li><li><a href="https://bfoundr.com">bfoundr.com</a></li><li style="color:#9a9a9a">'+LOCATION+'</li></ul></div></div>'+
       '<div class="ftr-bot"><span>© '+new Date().getFullYear()+' bfoundr. Ideas into Impact.</span><span class="legal-links"><a href="'+U("privacy/")+'">Privacy Policy</a><a href="'+U("terms/")+'">Terms of Use</a><a href="'+U("cookies/")+'">Cookie Policy</a><button type="button" data-cookie-settings>Cookie settings</button></span><button class="to-top" aria-label="Back to top"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button></div></div><div class="ftr-word" aria-hidden="true">bfoundr</div>';
