@@ -411,6 +411,15 @@
 
   /* ---------- boot ---------- */
   header(); footer(); overlay(); marks(); cookieTable(); headerScroll();
+  /* client reviews: a different order on every visit */
+  (function(){
+    var l=document.querySelector("[data-reviews]"); if(!l) return;
+    for(var n=l.children.length;n>1;n--) l.appendChild(l.children[Math.floor(Math.random()*n)]);
+    if(l.children.length>1) l.tabIndex=0;
+    /* scroll-snap follows the moved card, so start the line from the first one again */
+    requestAnimationFrame(function(){requestAnimationFrame(function(){l.scrollLeft=0})});
+  })();
+
   home(); work(); services(); news(); contact(); heroGlobe(); reveals();
   document.body.classList.add("ready");
 })();

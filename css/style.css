@@ -1166,3 +1166,22 @@ body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .sx .btn:hover .arr{transform:translate(2px,-2px) rotate(-45deg)}
 .sx .btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
 .sx .btn.ghost:hover{color:#080808;box-shadow:inset 0 0 0 1.5px var(--orange)}
+
+/* ---------- client reviews: small cards in one line ---------- */
+.hm-revs{padding:clamp(48px,5vw,72px) 0}
+.hm-revs-in{display:grid;gap:24px}
+.hm-revs h2{font-size:clamp(24px,2vw,30px);line-height:1.15;letter-spacing:-.03em;font-weight:600}
+.hm-rev-line{display:flex;gap:16px;min-width:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hm-rev-line::-webkit-scrollbar{display:none}
+.hm-rev-line figure{flex:0 0 min(440px,88%);margin:0;padding:24px;border:1px solid var(--line);border-radius:var(--radius);display:flex;flex-direction:column;scroll-snap-align:start}
+.hm-rev-line figure:only-child{flex:0 1 620px}
+.hm-rev-line .st{display:flex;align-items:center;gap:10px;min-height:20px;font-size:13px;line-height:20px;color:var(--muted)}
+.hm-rev-line .st span{display:flex;gap:2px;color:var(--orange)}
+.hm-rev-line .duo{display:flex;flex:none}
+.hm-rev-line .duo img+img{margin-left:-14px;box-shadow:0 0 0 2px #fff}
+.hm-rev-line .st svg{width:16px;height:16px}
+.hm-rev-line blockquote{margin:14px 0 20px;font-size:16px;line-height:1.5}
+.hm-rev-line figcaption{display:flex;align-items:center;gap:12px;margin-top:auto;font-size:14px;line-height:1.35;color:var(--muted)}
+.hm-rev-line img{width:44px;height:44px;border-radius:50%;flex:none}
+.hm-rev-line b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+@media(min-width:900px){.hm-revs-in{grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:center}}
