@@ -31,6 +31,9 @@ Then open http://localhost:5173.
 +94 70 455 1111 · bfoundr.com · Welivitta, Colombo, Sri Lanka
 
 ## SEO
-- `python3 tools/seo.py` writes titles, descriptions, canonical, Open Graph/Twitter tags and schema.org data into every page (between `<!-- seo -->` markers), plus `sitemap.xml`, `robots.txt` and `site.webmanifest`. Edit the `PAGES` dict to change titles/descriptions.
+- Titles, descriptions and schema.org data live in the `<!-- seo -->` block of each page. Edit them there.
+- Do not run `tools/seo.py`: it is older than the pages and would overwrite the current titles, FAQ data and company data.
+- The FAQ structured data must say the same as the visible FAQ. Change both together.
+- `llms.txt` is a plain summary for AI assistants. Update it when services, projects or contact details change.
 - `node tools/prerender.mjs 5191` (with `python3 serve.py 5191` running) bakes the JavaScript-built header, footer, services and work cards into the HTML so search engines can read them. Re-run after editing `js/data.js` or the nav/footer.
 - Social share image: `assets/og.png` (1200×630).

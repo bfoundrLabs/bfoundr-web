@@ -1,3 +1,4 @@
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/inter-tight.woff2) format("woff2")}
 /* =========================================================
    bfoundr | Be a Founder. Build Beyond Borders.
    Shared stylesheet
@@ -1185,3 +1186,11 @@ body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .hm-rev-line img{width:44px;height:44px;border-radius:50%;flex:none}
 .hm-rev-line b{display:block;color:var(--ink);font-size:15px;font-weight:600}
 @media(min-width:900px){.hm-revs-in{grid-template-columns:260px minmax(0,1fr);gap:48px;align-items:center}}
+
+/* about: facts at a glance */
+.glance{margin:44px 0 0;border-top:1px solid var(--line)}
+.glance>div{display:grid;grid-template-columns:minmax(160px,1fr) 3fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.glance dt{font-weight:600}
+.glance dd{margin:0;color:var(--muted);line-height:1.55;max-width:720px}
+.glance a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--orange)}
+@media(max-width:640px){.glance>div{grid-template-columns:1fr;gap:6px}}

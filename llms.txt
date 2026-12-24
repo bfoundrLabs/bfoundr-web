@@ -1,0 +1,39 @@
+# bfoundr
+
+> bfoundr is a creative and digital technology company in Welivitta, Colombo, Sri Lanka, founded in 2026. It turns business ideas into brands, websites, mobile apps and software for founders in Sri Lanka and worldwide.
+
+- Email: hello@bfoundr.com
+- Phone and WhatsApp: +94 70 455 1111
+- Clients in: Sri Lanka, the United Kingdom, Switzerland and the United Arab Emirates
+- Typical timelines: brand identity 4–6 weeks, website 6–10 weeks, mobile app 10–16 weeks
+- Pricing: each project gets a proposal with scope, timeline and price after a short call
+
+## Pages
+
+- [Home](https://bfoundr.com/): what bfoundr does, how it works, client reviews and common questions
+- [Services](https://bfoundr.com/services/): all seven services, with costs and timelines questions answered
+- [Work](https://bfoundr.com/work/): client projects with the challenge, idea, build and result
+- [About](https://bfoundr.com/about/): the story, the facts, the vision and the values
+- [Contact](https://bfoundr.com/contact/): share an idea, call, email or WhatsApp
+
+## Services
+
+- [Brand Identity & Creative Design](https://bfoundr.com/services/#brand): strategy, naming, logo and identity systems, guidelines, packaging
+- [Website Design & Development](https://bfoundr.com/services/#web): UX and UI design, responsive development, CMS and e-commerce, SEO foundations
+- [Mobile Application Development](https://bfoundr.com/services/#app): iOS and Android apps, prototypes, APIs and backends, launch and support
+- [Digital Marketing](https://bfoundr.com/services/#marketing): social media, paid advertising, SEO and content, email, analytics
+- [Software & Technology Solutions](https://bfoundr.com/services/#software): custom platforms, dashboards, automation, integrations
+- [Creative Content & Media](https://bfoundr.com/services/#content): photography, video, motion graphics, copywriting
+- [Business & Digital Growth Solutions](https://bfoundr.com/services/#growth): business strategy, go-to-market planning, startup launch support
+
+## Client work
+
+- [ParcelBuddy](https://bfoundr.com/work/#parcelbuddy): peer-to-peer parcel delivery across Sri Lanka, with a web platform and iOS and Android apps (parcelbuddy.lk)
+- [onecard.](https://bfoundr.com/work/#onecard): one digital loyalty card for local shops in the UK and Sri Lanka (onecardplus.com)
+- [Yarl Creators](https://bfoundr.com/work/#yarlcreators): website, admin dashboard and AI assistant for a media production studio in Jaffna (yarlcreators.com)
+- [Spicylon](https://bfoundr.com/work/#spicylon): online store selling Ceylon spices worldwide (spicylon.com)
+- [Optimrental](https://bfoundr.com/work/#optimrental): car rental and shuttle website with online booking in Switzerland (optimrental.ch)
+
+## Also by bfoundr
+
+- [GitSetGo 2027](https://gitsetgo.bfoundr.com/): 100 days to build one open source project together, starting 10 April 2027
