@@ -37,3 +37,10 @@ Then open http://localhost:5173.
 - `llms.txt` is a plain summary for AI assistants. Update it when services, projects or contact details change.
 - `node tools/prerender.mjs 5191` (with `python3 serve.py 5191` running) bakes the JavaScript-built header, footer, services and work cards into the HTML so search engines can read them. Re-run after editing `js/data.js` or the nav/footer.
 - Social share image: `assets/og.png` (1200×630).
+
+## Speed build
+After any change to `css/`, `js/` or a page, run:
+
+    node tools/build.mjs
+
+It makes `css/site.min.css` and `js/site.min.js`, and puts the styles for the top of each page into its HTML so it shows at once. Edit `css/style.css` and `js/*.js`, never the `.min` files or the `<style data-critical>` block. If you also run `tools/prerender.mjs`, run it first.

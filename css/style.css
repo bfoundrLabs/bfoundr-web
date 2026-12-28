@@ -1,4 +1,4 @@
-@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/inter-tight.woff2) format("woff2")}
+@font-face{font-family:"Inter Tight";font-style:normal;font-weight:300 700;font-display:swap;src:url(../assets/fonts/inter-tight-v2.woff2) format("woff2")}
 /* =========================================================
    bfoundr | Be a Founder. Build Beyond Borders.
    Shared stylesheet
@@ -785,13 +785,15 @@ body.cc-lock{overflow:hidden}
 @keyframes hxGlobe{from{opacity:0;transform:translate(-50%,60px)}to{opacity:1;transform:translateX(-50%)}}
 @keyframes hxFade{from{opacity:0}to{opacity:1}}
 .hx-copy>*{animation:hxUp .9s var(--ease) both}
-.hx-pill{animation-delay:.1s!important}
-.hx-title{animation-delay:.22s!important}
-.hx-sub{animation-delay:.4s!important}
-.hx-actions{animation-delay:.52s!important}
-.hx-globe-wrap>.hx-globe{animation:hxGlobe 1.4s .45s var(--ease) both}
-.hx-pt{animation:hxFade .8s 1.4s both}
-.hx-strip{animation:hxFade .8s .9s both}
+/* the text is readable from the first frame: it only slides, nothing waits on opacity */
+@keyframes hxSlide{from{transform:translateY(18px)}to{transform:none}}
+.hx-copy>*{animation-name:hxSlide;animation-duration:.7s}
+.hx-title{animation-delay:.03s}
+.hx-sub{animation-delay:.06s}
+.hx-actions{animation-delay:.09s}
+.hx-globe-wrap>.hx-globe{animation:hxGlobe 1s .1s var(--ease) both}
+.hx-pt{animation:hxFade .6s .6s both}
+.hx-strip{animation:hxFade .5s .2s both}
 
 .rv-on [data-rv]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease) var(--d,0s),transform .8s var(--ease) var(--d,0s)}
 .rv-on [data-rv].rv-in{opacity:1;transform:none}
@@ -886,87 +888,6 @@ body.hero-dark main{background:var(--white)}
   .hdr .cta{height:42px}
 }
 @media(max-width:600px){.cs-nav,.cs-nav .hero-actions{flex-direction:column;align-items:stretch;width:100%}.cs-nav .btn{width:100%;justify-content:center}}
-
-/* ---------- loading screen + page transition (logo swap) ---------- */
-html.ld::after,html.pt-in::after{content:"";position:fixed;inset:0;z-index:99;background:#080808;animation:ovlSafe 0s 3s forwards}
-@keyframes ovlSafe{to{visibility:hidden}}
-.ovl{position:fixed;inset:0;z-index:100;background:#080808;display:grid;place-items:center;clip-path:inset(100% 0 0 0);transition:clip-path .6s var(--ease-in);pointer-events:none}
-.ovl.on{clip-path:inset(0 0 0 0);pointer-events:auto}
-.ovl.off{clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--ease)}
-.ovl.instant,.ovl.instant *{transition:none!important}
-.ovl-c{display:grid;place-items:center}
-.ovl .mark{grid-area:1/1;width:84px}
-.ovl .bar{--from:-115%;transform:translateX(var(--from));transition:transform .6s var(--ease)}
-.ovl .bar:nth-child(even){--from:115%}
-.ovl .bar:nth-child(2){transition-delay:.05s}.ovl .bar:nth-child(3){transition-delay:.1s}.ovl .bar:nth-child(4){transition-delay:.15s}.ovl .bar:nth-child(5){transition-delay:.2s}
-.ovl.show .bar{transform:none}
-.ovl.swap .bar{transform:translateX(calc(var(--from) * -1));transition-duration:.45s}
-.ovl-word{grid-area:1/1;width:190px;height:auto;opacity:0;transform:translateY(16px) scale(.96);filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen;transition:opacity .45s .2s,transform .6s .2s var(--ease)}
-.ovl.swap .ovl-word{opacity:1;transform:none}
-.ovl-count{position:absolute;right:var(--pad);bottom:26px;color:#666;font-size:12px;letter-spacing:.16em;font-variant-numeric:tabular-nums;opacity:0}
-.ovl-prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--orange);transform:scaleX(0);transform-origin:left;opacity:0}
-.ovl.loading .ovl-count,.ovl.loading .ovl-prog{opacity:1}
-/* hold the hero entrance until the page is uncovered */
-html.ld .hx-copy>*,html.pt-in .hx-copy>*,body.covered .hx-copy>*,
-html.ld .hx-globe-wrap>.hx-globe,html.pt-in .hx-globe-wrap>.hx-globe,body.covered .hx-globe-wrap>.hx-globe,
-html.ld .hx-pt,html.pt-in .hx-pt,body.covered .hx-pt,
-html.ld .hx-strip,html.pt-in .hx-strip,body.covered .hx-strip{animation-play-state:paused}
-@media (prefers-reduced-motion: reduce){.ovl{display:none}}
-
-/* ---------- page transition: the original five-stripe sweep ---------- */
-.pt{position:fixed;inset:0;z-index:98;pointer-events:none;display:grid;grid-template-rows:repeat(5,1fr)}
-.pt i{display:block;background:var(--black);transform:scaleX(0);transform-origin:right;transition:transform .55s var(--ease-in)}
-.pt i:nth-child(3){background:var(--orange)}
-.pt i:nth-child(2){transition-delay:.04s}.pt i:nth-child(3){transition-delay:.08s}.pt i:nth-child(4){transition-delay:.12s}.pt i:nth-child(5){transition-delay:.16s}
-.pt.cover i{transform:scaleX(1);transform-origin:left}
-.pt.initial i{transform:scaleX(1);transition:none}
-html.pt-in::after{background:linear-gradient(to bottom,#080808 0 40%,#FF6500 40% 60%,#080808 60%)}
-@media (prefers-reduced-motion: reduce){.pt{display:none}}
-
-/* ---------- loading screen: the original loader ---------- */
-.loader{position:fixed;inset:0;z-index:100;background:var(--black);display:grid;place-items:center;transition:clip-path 1s var(--ease-in);clip-path:inset(0 0 0 0)}
-.loader.done{clip-path:inset(0 0 100% 0)}
-.loader-in{display:flex;flex-direction:column;align-items:center;gap:28px}
-.loader .mark{width:96px}
-.loader .bar{animation:barIn .9s var(--ease) both}
-.loader .bar:nth-child(odd){--from:-110%}.loader .bar:nth-child(even){--from:110%}
-.loader .bar:nth-child(1){animation-delay:.05s}.loader .bar:nth-child(2){animation-delay:.12s}.loader .bar:nth-child(3){animation-delay:.19s}.loader .bar:nth-child(4){animation-delay:.26s}.loader .bar:nth-child(5){animation-delay:.33s}
-@keyframes barIn{from{transform:translateX(var(--from,-110%))}to{transform:none}}
-.loader-word{color:#fff;font-size:13px;letter-spacing:.5em;text-transform:uppercase;padding-left:.5em;overflow:hidden}
-.loader-word span{display:block;animation:rise .9s .45s var(--ease) both}
-.loader-count{position:absolute;bottom:28px;right:var(--pad);color:var(--muted-dark);font-size:13px;font-variant-numeric:tabular-nums;letter-spacing:.1em}
-@keyframes rise{from{transform:translateY(110%);opacity:0}to{transform:none;opacity:1}}
-@media (prefers-reduced-motion: reduce){.loader{display:none}}
-
-/* ---------- page transition: simple logo fade (replaces the stripe sweep) ---------- */
-.pt{display:grid;place-items:center;grid-template-rows:none;background:#080808;opacity:0;transition:opacity .35s ease}
-.pt .mark{width:64px;opacity:0;transform:scale(.85);transition:opacity .35s ease,transform .5s var(--ease)}
-.pt .bar{transform:none!important}
-.pt.cover{opacity:1}
-.pt.cover .mark{opacity:1;transform:none}
-.pt.initial,.pt.initial .mark{transition:none}
-.pt:not(.cover){transition:opacity .45s ease .15s}
-.pt:not(.cover) .mark{transform:scale(1.08);transition:opacity .3s ease,transform .45s var(--ease)}
-html.pt-in::after{background:#080808}
-
-.pt.boot .mark{opacity:0;transform:scale(.85)}
-html.ld::after{background:#080808}
-
-/* ---------- loading screen v3: wordmark fills with real load progress, then lifts ---------- */
-.loader{position:fixed;inset:0;z-index:100;background:#080808;display:grid;place-items:center;clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.76,0,.24,1)}
-.loader.done{clip-path:inset(0 0 100% 0)}
-.ld-logo{position:relative;width:min(220px,52vw);transition:transform .9s cubic-bezier(.76,0,.24,1),opacity .5s}
-.loader.done .ld-logo{transform:translateY(-40px);opacity:0}
-.ld-logo img{display:block;width:100%;height:auto;filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
-.ld-dim{opacity:.14}
-.ld-fill{position:absolute;inset:0;clip-path:inset(0 100% 0 0)}
-.ld-pct{position:absolute;bottom:28px;right:var(--pad);color:rgba(255,255,255,.45);font-size:12px;letter-spacing:.14em;font-variant-numeric:tabular-nums}
-.loader.done .ld-pct{opacity:0;transition:opacity .3s}
-@media (prefers-reduced-motion: reduce){.loader{display:none}}
-
-/* page transition removed: pages change plainly */
-.pt,.ovl{display:none!important}
-html.pt-in::after{content:none}
 
 /* ---------- trusted clients: scrolling logo band ---------- */
 .tc{margin-top:clamp(28px,3.5vw,44px);padding-top:clamp(24px,3vw,36px);border-top:1px solid var(--line)}

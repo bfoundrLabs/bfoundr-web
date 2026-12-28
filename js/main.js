@@ -89,7 +89,7 @@
     var mlinks = NAV.map(function(n,i){return '<li><a href="'+U(n[0])+'"'+ext(n)+'><small>0'+(i+1)+'</small>'+n[1]+'</a></li>'}).join("");
     $$("header.hdr,div.menu").forEach(function(x){x.remove()}); // swap the pre-rendered copy for the live one
     var h = document.createElement("header"); h.className="hdr";
-    h.innerHTML = '<div class="wrap hdr-in"><a href="'+U("")+'" class="brand" aria-label="bfoundr home"><img src="'+U("assets/logo-900.webp")+'" alt="bfoundr" width="900" height="300"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="'+U("contact/")+'" class="btn cta">Share your idea</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
+    h.innerHTML = '<div class="wrap hdr-in"><a href="'+U("")+'" class="brand" aria-label="bfoundr home"><img src="'+U("assets/logo-480.webp")+'" alt="bfoundr" width="900" height="300"></a><nav class="nav" aria-label="Main">'+links+'</nav><a href="'+U("contact/")+'" class="btn cta">Share your idea</a><button class="burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button></div>';
     document.body.prepend(h);
     var m = document.createElement("div"); m.className="menu"; m.setAttribute("aria-hidden","true");
     m.innerHTML = '<ul>'+mlinks+'</ul><div class="menu-foot"><div class="mf-row"><a href="tel:+94704551111">+94 70 455 1111</a><span>'+LOCATION+'</span><a href="https://bfoundr.com">bfoundr.com</a></div>'+socials()+'</div>';
@@ -104,7 +104,7 @@
   function footer(){
     $$("footer.ftr").forEach(function(x){x.remove()});
     var f = document.createElement("footer"); f.className="ftr";
-    f.innerHTML = '<div class="wrap"><div class="ftr-top"><div><img class="logo" src="'+U("assets/logo-900.webp")+'" alt="bfoundr" width="900" height="300"><div class="tagl">Be a Founder.<br>Build Beyond Borders.</div><p class="sm">A creative and digital technology company turning ideas into impact, from Welivitta, Colombo to the world.</p>'+socials()+'</div>'+
+    f.innerHTML = '<div class="wrap"><div class="ftr-top"><div><img class="logo" src="'+U("assets/logo-480.webp")+'" alt="bfoundr" width="900" height="300"><div class="tagl">Be a Founder.<br>Build Beyond Borders.</div><p class="sm">A creative and digital technology company turning ideas into impact, from Welivitta, Colombo to the world.</p>'+socials()+'</div>'+
       '<div><h5>Explore</h5><ul>'+NAV.map(function(n){return '<li><a href="'+U(n[0])+'"'+ext(n)+'>'+n[1]+'</a></li>'}).join("")+'</ul></div>'+
       '<div><h5>Services</h5><ul>'+(BF.services||[]).map(function(s){return '<li><a href="'+U("services/")+'#'+s.id+'">'+s.title.split(" & ")[0].replace(" Development","").replace(" Solutions","")+'</a></li>'}).join("")+'</ul></div>'+
       '<div><h5>Say hello</h5><ul><li><a href="tel:+94704551111">+94 70 455 1111</a></li><li><a href="mailto:hello@bfoundr.com">hello@bfoundr.com</a></li><li><a href="https://bfoundr.com">bfoundr.com</a></li><li style="color:#9a9a9a">'+LOCATION+'</li></ul></div></div>'+
@@ -373,44 +373,8 @@
   }
 
 
-  /* ---------- loading screen (no page transition: links navigate normally) ---------- */
-  function overlay(){
-    var root=document.documentElement, body=document.body;
-    var loading=root.classList.contains("ld");
-    if(reduce){root.classList.remove("ld");return}
-    if(loading){
-      // opened or refreshed: the wordmark fills left to right as the page's images and fonts load,
-      // then the black screen lifts away.
-      body.classList.add("covered");
-      var src=U("assets/logo-900.webp");
-      var l=document.createElement("div"); l.className="loader"; l.setAttribute("aria-hidden","true");
-      l.innerHTML='<div class="ld-logo"><img class="ld-dim" src="'+src+'" alt="" width="900" height="300"><img class="ld-fill" src="'+src+'" alt="" width="900" height="300"></div><div class="ld-pct">0%</div>';
-      body.appendChild(l); root.classList.remove("ld"); root.style.overflow="hidden";
-      var fill=$(".ld-fill",l), pct=$(".ld-pct",l);
-      var imgs=$$("img").filter(function(i){return !l.contains(i)}), total=imgs.length+2, done=0;
-      var bump=function(){ done++; };
-      imgs.forEach(function(i){ if(i.complete) bump(); else { i.addEventListener("load",bump,{once:true}); i.addEventListener("error",bump,{once:true}); } });
-      (document.fonts&&document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(bump);
-      if(document.readyState==="complete") bump(); else window.addEventListener("load",bump,{once:true});
-      var shown=0, t0=performance.now(), MIN=900, MAX=2500, finished=false;
-      (function tick(now){
-        var el=now-t0, real=done/total, target=Math.min(real, el/MIN);
-        if(el>MAX) target=1;
-        shown+=(target-shown)*.12; if(target>=1 && shown>.995) shown=1;
-        fill.style.clipPath="inset(0 "+(100-shown*100).toFixed(2)+"% 0 0)";
-        pct.textContent=Math.round(shown*100)+"%";
-        if(shown<1) return requestAnimationFrame(tick);
-        if(finished) return; finished=true;
-        setTimeout(function(){
-          l.classList.add("done"); root.style.overflow=""; body.classList.remove("covered");
-          setTimeout(function(){ l.parentNode&&l.parentNode.removeChild(l); },1000);
-        },250);
-      })(t0);
-    }
-  }
-
   /* ---------- boot ---------- */
-  header(); footer(); overlay(); marks(); cookieTable(); headerScroll();
+  header(); footer(); marks(); cookieTable(); headerScroll();
   /* client reviews: a different order on every visit */
   (function(){
     var l=document.querySelector("[data-reviews]"); if(!l) return;
