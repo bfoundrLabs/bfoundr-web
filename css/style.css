@@ -1125,23 +1125,23 @@ body[data-page="gitsetgo"] ::selection{background:#FF6500;color:#fff}
 .glance a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--orange)}
 @media(max-width:640px){.glance>div{grid-template-columns:1fr;gap:6px}}
 
-/* ---------- mesg.: our own product, in its own colours ---------- */
+/* ---------- mesg.: our own product, in black and orange like this site ---------- */
 .mg-sec{padding:clamp(56px,6vw,92px) 0 clamp(24px,3vw,44px)}
 .mg-after{padding:0 0 clamp(72px,9vw,128px)}
-.mg{display:grid;grid-template-columns:1fr 1fr;background:#F8E9DB;color:#38251E;border-radius:32px;overflow:hidden;min-height:540px}
+.mg{display:grid;grid-template-columns:1fr 1fr;background:#080808;color:#fff;border-radius:32px;overflow:hidden;min-height:540px}
 .mg-copy{padding:clamp(30px,4.6vw,68px);display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
-.mg-own{font-size:15px;font-weight:500;color:#6A5D53}
+.mg-own{font-size:15px;font-weight:500;color:#9a9a9a}
 .mg-logo{width:150px;height:auto;margin:20px 0 0 -5px}
 .mg h2{font-size:clamp(34px,4.2vw,58px);line-height:1.03;letter-spacing:-.04em;font-weight:600;margin-top:22px}
-.mg p{margin-top:18px;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#5d4f46;max-width:460px}
-.mg-btn{margin-top:28px;background:#38251E;color:#fff}
-.mg-btn::before{background:#F04B32}
+.mg p{margin-top:18px;font-size:clamp(16px,1.3vw,18px);line-height:1.6;color:#d2d2d2;max-width:460px}
+.mg-btn{margin-top:28px;background:#FF6500;color:#080808}
+.mg-btn::before{background:#fff}
 .mg-btn .arr{transform:rotate(-45deg)}
 .mg-btn:hover .arr{transform:translate(2px,-2px) rotate(-45deg)}
-.mg small{margin-top:16px;font-size:14px;color:#6A5D53}
+.mg small{margin-top:16px;font-size:14px;color:#9a9a9a}
 .mg-art{position:relative;min-height:440px}
 .mg-bub{position:absolute;left:2%;top:11%;width:90%;height:78%}
-.mg-ph{position:absolute;width:min(44%,250px);border:7px solid #1E120D;border-radius:34px;overflow:hidden;background:#FBF8F3;box-shadow:0 26px 50px -18px rgba(56,37,30,.5)}
+.mg-ph{position:absolute;width:min(44%,250px);border:7px solid #080808;border-radius:34px;overflow:hidden;background:#F5F5F5;box-shadow:0 26px 50px -18px rgba(0,0,0,.55)}
 .mg-ph img{display:block;width:100%;height:auto}
 .mg-ph.a{left:13%;top:9%;transform:rotate(-4deg)}
 .mg-ph.b{right:11%;top:21%;transform:rotate(5deg)}
