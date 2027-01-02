@@ -36,5 +36,5 @@
 
 ## Also by bfoundr
 
-- [mesg.](https://mesg.bfoundr.com/): bfoundr's own messenger app, with chats, calls, trip plans and bill splitting in English, Tamil, Sinhala and Hindi. Releasing soon on mobile, web and desktop; early access by mail to hello@bfoundr.com.
+- [mesg.](https://mesg.bfoundr.com/): bfoundr's own messenger app, with chats, calls, trip plans and bill splitting, for every country and in nine languages. Releasing soon on mobile, web and desktop; early access by mail to hello@bfoundr.com.
 - [GitSetGo 2027](https://gitsetgo.bfoundr.com/): 100 days to build one open source project together, starting 10 April 2027
